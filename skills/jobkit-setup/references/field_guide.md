@@ -12,6 +12,7 @@
 - `privacy.eeo`: `"decline"`, or an object with separate answers for gender, race, ethnicity, veteran status, disability, sexual orientation, transgender status, and pronouns.
 - `preferences.application_mode`: `"review_each"` (ask before every submission) or `"auto_apply"` (standing authorization for jobs meeting every rule).
 - `preferences.alert_source` is `bot_inbox` (alerts forwarded to the bot's own address, tagged `+jobs`) or `gmail` (a connected Gmail). Record the matching account in `onboarding.json` under `accounts.bot_inbox` or `accounts.gmail`; the other may be `disabled`.
+- `preferences.employer_account_email`: the email address to use when creating or signing in to employer-site (ATS) accounts. It may be the same as `identity.email`. Collect it before creating any employer account. An empty value does not block existing workspaces created before this field was added.
 - Users may also email setup documents (resume, certificates) to the bot's `+profile` address; confirm every fact taken from them.
 - If the user does not use email alerts, put their application email in `preferences.alert_email` and record that alerts are disabled.
 - `additional_answers`: reusable answers to later screening questions, stored as objects with `question`, `answer`, and `reusable: true`.
@@ -37,6 +38,7 @@ Each active file in `job_configs/` is one search category. Set `active` to `fals
 - `dealbreakers`: phrases in a title or description that cause the job to be skipped.
 - `employment_types`: record accepted employment types; the reviewer checks postings against this list.
 - `platforms`: enabled sources for this category.
+- `skill_crossover`: optional object, default `{"enabled": true, "min_overlap": 2}`. Off-keyword jobs mentioning at least `min_overlap` distinct verified skills go to manual review. Set `enabled` to `false` to skip all off-keyword jobs as before.
 - `linkedin_window`: `r86400` (1 day), `r259200` (3 days), or `r604800` (7 days).
 - `scoring_weights`: non-negative weights summing to 1.
 

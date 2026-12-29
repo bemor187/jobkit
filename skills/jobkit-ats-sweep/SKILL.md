@@ -18,7 +18,7 @@ python3 <root>/tools/ats_scan.py <run> --refresh-boards
 ```
 The first command reads live boards and open job boards. `--all` also probes candidate boards; use it occasionally, about once a month. `--refresh-boards` updates the board list from that run's `source_status.json`.
 
-The scan writes `<run>/hits.json`, containing only deduplicated, previously unseen jobs whose titles and locations match active configs, and `<run>/source_status.json`. Hand `hits.json` to **jobkit-score-decide**.
+The scan writes `<run>/hits.json`, containing deduplicated, previously unseen jobs whose titles and locations match active configs, and `<run>/source_status.json`. `hits.json` also contains off-keyword jobs in acceptable locations that overlap the user's verified skills or have no description yet, unless an exclusion or hard rule rejects them; the scan prints `crossover candidates kept N`. Hand `hits.json` to **jobkit-score-decide**, which routes crossover jobs to manual review. Never apply to crossover jobs automatically.
 
 ## Configure boards
 Edit `<root>/boards.json`. During setup, ask which companies the user wants to watch and find the public board identifier in each company's career URL.

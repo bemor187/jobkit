@@ -18,6 +18,8 @@ import ssl, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from urllib.parse import urlencode, quote
 from concurrent.futures import ThreadPoolExecutor
 from validate_setup import require_ready
+import skill_crossover as sx
+from rules import evaluate
 
 FIXTURE=None
 CONNECTORS=("greenhouse","lever","ashby","smartrecruiters","workday")
@@ -203,6 +205,23 @@ def refresh(root,run):
     save(p,b)
     print("updated "+str(p))
 
+def crossover_keep(c,cfgs,answers,skills):
+    """Keep an off-keyword ATS card for the crossover check unless a hard rule already rejects it."""
+    title=c.get("title") or ""
+    pref=answers.get("preferences") or {}
+    if first(title,list(pref.get("excluded_job_terms") or [])):
+        return False
+    if first(c.get("company") or "",list(pref.get("excluded_companies") or [])):
+        return False
+    for cf in cfgs.values():
+        if first(title,cf.get("exclude_keywords")) or first(c.get("company") or "",cf.get("excluded_companies")):
+            return False
+    cat,cfg=choose_config(c,cfgs)
+    action,_,_=evaluate(c,cfg,answers)
+    if action=="skip":
+        return False
+    return sx.crossover(c,cfg,cfgs,skills)["status"] in ("crossover","pending")
+
 def main():
     global FIXTURE
     ap=parser(__doc__)
@@ -218,6 +237,9 @@ def main():
     require_ready(root)
     if a.fixture:FIXTURE=load(a.fixture)
     cfgs=configs(root)
+    answers=load(root/"standard_answers.json",{})
+    skills=sx.verified_skills(root,answers)
+    crossover_kept=[0]
     boards=load(root/"boards.json")
     tasks=[]
     for kind in CONNECTORS:
@@ -252,6 +274,11 @@ def main():
                 c["id"]=hashlib.sha256(url_key(c["url"]).encode()).hexdigest()[:16]
                 c["title_match"]=bool(title_match);c["loc_ok"]=bool(loc_ok)
                 if title_match and loc_ok:kept.append(c)
+                elif not title_match and loc_ok and crossover_keep(c,cfgs,answers,skills):
+                    # Skill crossover: off-keyword title, acceptable location, and the
+                    # description overlaps verified skills (or is missing and gets checked later).
+                    c["skill_crossover_candidate"]=True
+                    kept.append(c);crossover_kept[0]+=1
             return {"source":kind,"board":b,"endpoint":json.dumps(b) if isinstance(b,list) else (b or kind),
                     "http":200,"n":len(items),"kept":len(kept),"note":"ok"},kept
         except FetchError as e:
@@ -262,6 +289,7 @@ def main():
     with ThreadPoolExecutor(max_workers=8) as ex:
         results=list(ex.map(run_task,tasks))
     hits=[c for _,items in results for c in items]
+    print(f"crossover candidates kept {crossover_kept[0]}")
     fresh=fresh_cards(hits,root,"ats")
     save(run/"hits.json",fresh)
     save(run/"source_status.json",[s for s,_ in results])

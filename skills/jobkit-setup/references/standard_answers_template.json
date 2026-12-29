@@ -149,6 +149,7 @@
     "daily_application_limit": null,
     "review_before_submit": null,
     "account_creation": null,
+    "employer_account_email": null,
     "application_email_same_as_alerts": null,
     "alert_source": null,
     "alert_email": null,

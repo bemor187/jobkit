@@ -11,7 +11,7 @@ Installed scripts detect their workspace automatically. To use another location,
 Create runs in `<root>/runs/YYYY-MM-DD_HHMM/`. The user's facts and preferences live only in the workspace, never in the shared skill.
 
 ## 1. Check eligibility and duplicates
-Only apply to jobs the user approved individually, or jobs covered by the user's standing `auto_apply` authorization. Automatic applications require a `to_apply` decision at or above the category threshold and compliance with every hard rule. Manual-review jobs need the user's approval for that specific job. Respect the daily application limit.
+Only apply to jobs the user approved individually, or jobs covered by the user's standing `auto_apply` authorization. Automatic applications require a `to_apply` decision at or above the category threshold and compliance with every hard rule. Manual-review jobs, including skill-crossover jobs, need the user's approval for that specific job. Respect the daily application limit.
 ```bash
 python3 <root>/tools/log.py check "<job-url>"
 python3 <root>/tools/log.py check "<company>|<title>"
@@ -34,7 +34,7 @@ Earlier rows such as `to_apply`, `manual_review`, `package_ready`, or a blocked 
 ## 3. Apply
 Use one browser session at a time and handle one job at a time.
 1. Verify the signed-in account matches the account recorded during setup. If signed out, or if verification or a CAPTCHA appears, hand the session to the user and log `blocked_login` or `blocked_captcha`.
-2. Choose Indeed Apply, LinkedIn Easy Apply, or the employer's application site as appropriate. Create an employer account only if the user authorized account creation. Use the vault to generate and store passwords; never read, type, or reveal passwords yourself.
+2. Choose Indeed Apply, LinkedIn Easy Apply, or the employer's application site as appropriate. Create an employer account only if the user authorized account creation, using `preferences.employer_account_email` (ask the user and record it if it is empty). Use the vault to generate and store passwords; never read, type, or reveal passwords yourself.
 3. Upload the unique tailored resume and check the exact filename on the review page.
 4. Supply the new cover letter. Replace any prefilled text left over from another application. If the form has no cover-letter field, note that in `notes.md`.
 5. Answer screening questions only from saved answers. Fill dates according to `preferences.date_rule`. Enter desired pay according to the user's compensation settings.

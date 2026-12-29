@@ -73,7 +73,8 @@ def problems(root, check_confirmation=True):
             ZoneInfo(tz)
         except Exception:
             err.append("identity.timezone is not a valid IANA time zone")
-    for label, v in [("identity.email",ident.get("email")),("preferences.alert_email",(ans.get("preferences") or {}).get("alert_email"))]:
+    for label, v in [("identity.email",ident.get("email")),("preferences.alert_email",(ans.get("preferences") or {}).get("alert_email")),
+               ("preferences.employer_account_email",(ans.get("preferences") or {}).get("employer_account_email"))]:
         if isinstance(v,str) and v and "@" not in v:
             err.append(label + " is not an email address")
     comp = ans.get("compensation") or {}

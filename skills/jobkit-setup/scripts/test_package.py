@@ -249,6 +249,250 @@ try:
  r=run("run_summary.py","--decisions",root/"runs/decisions.json","--notes",notes,"--out",root/"runs/summary.md")
  check("Applied: 1" in r.stdout and "Resume gaps:" in r.stdout,"run summary")
 
+
+ # Setup cards, importer, and profile checks in a separate synthetic workspace.
+ sr=temp/"setup-workspace"
+ run(init,sr)
+ def sload(n):return json.loads((sr/n).read_text())
+ def ssave(n,d):
+  p=sr/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d,indent=2));return p
+ def sc(script,*args,ok=True):return run(sr/"tools"/script,*args,ok=ok)
+ def card_apply(reply,*args,ok=True):
+  f=sr/"inbox/reply.txt";f.write_text(reply)
+  return sc("setup_cards.py","apply",f,*args,ok=ok)
+ check((sr/"tools/setup_cards.json").read_bytes()==(P/"jobkit-setup/scripts/setup_cards.json").read_bytes(),"setup cards installed")
+ for name in ("import_form.py","build_setup_cards.py","setup_cards.py","profile_check.py","skill_crossover.py"):
+  check((sr/"tools"/name).is_file(),"installed "+name)
+ sc("build_setup_cards.py",temp/"rebuilt_cards.json")
+ check(json.loads((temp/"rebuilt_cards.json").read_text())==sload("tools/setup_cards.json"),"generated setup cards match packaged data")
+
+ r=sc("profile_check.py","--json",ok=False)
+ report={p["profile"]:p for p in json.loads(r.stdout)["profiles"]}
+ check(r.returncode==1 and report["master"]["status"]=="incomplete","blank master profile is incomplete")
+ check(set(report)=={"master","indeed","linkedin"} and report["indeed"]["status"]=="not checked yet" and report["linkedin"]["status"]=="not checked yet","missing board snapshots are not checked")
+
+ first=json.loads(sc("setup_cards.py","next").stdout)
+ check(first["kind"]=="card" and first["id"]=="resume_source" and 1<=len(first["questions"])<=8,"first setup card")
+ before=sload("onboarding.json")
+ card_apply("Start from scratch","--dry-run")
+ check(sload("onboarding.json")==before,"setup card dry run writes nothing")
+ card_apply("Start from scratch")
+ check(sload("onboarding.json")["resume_source"]=="from_scratch","setup card answer saved")
+ chat=sc("setup_cards.py","next").stdout
+ check("1. What name may appear" in chat,"chat group is a numbered list")
+ ambiguous=card_apply("Alex Example\nSpringfield",ok=False)
+ check(ambiguous.returncode==3 and "Alex Example" not in (sr/"master_resume.md").read_text(),"ambiguous reply writes nothing")
+ card_apply("1. Alex Example\n2) Springfield, Example State\n3: 555-0100\nresume.contact.email: alex@example.com\n5. Inventory coordinator who manages inventory, purchasing, and supplier records.")
+ md=(sr/"master_resume.md").read_text()
+ check("Alex Example" in md and "alex@example.com" in md and "supplier records" in md,"numbered and keyed replies saved")
+ st=json.loads(sc("setup_cards.py","status").stdout)
+ check(st["required_standard_answers_missing"]>0 and st["pending_card"] is None,"setup status reports remaining fields")
+
+ nxt=json.loads(sc("setup_cards.py","next").stdout)
+ check(nxt["id"]=="resume_links_history","next card skips answered questions")
+ card_apply("skip")
+ check("resume.no_work_history" in json.loads(sc("setup_cards.py","status").stdout)["skipped_unanswered"],"skipped questions recorded")
+ sc("setup_cards.py","reset")
+ st=json.loads(sc("setup_cards.py","status").stdout)
+ check(st["skipped_unanswered"]==[] and "Alex Example" in (sr/"master_resume.md").read_text(),"reset clears skips and keeps answers")
+
+ def reach(card_id):
+  for _ in range(120):
+   c=json.loads(sc("setup_cards.py","next","--json").stdout)
+   if c.get("done"):break
+   if c["id"]==card_id:return c
+   card_apply("skip")
+  raise AssertionError("Could not reach setup card "+card_id)
+ reach("resume_education_none")
+ card_apply("No")
+ check("No education" not in (sr/"master_resume.md").read_text(),"plain no answers positive education question")
+ ed=(sr/"master_resume.md").read_text().split("## Education",1)[1].split("\n## ",1)[0]
+ check("None." in ed,"plain no stores no education")
+
+ reach("search_boards")
+ card_apply("search.boards_reviewed=none")
+ check(sload("onboarding.json")["boards_reviewed"] is True,"no company boards counts as reviewed")
+ reach("accounts_platforms")
+ card_apply("preferences.platforms=indeed\npreferences.platforms=linkedin\npreferences.alert_source=bot_inbox\npreferences.application_email_same_as_alerts=no")
+ check(sload("standard_answers.json")["preferences"]["alert_source"]=="bot_inbox","setup cards preserve bot inbox alert option")
+ reach("accounts_employer_email")
+ card_apply("employer@example.com")
+ check(sload("standard_answers.json")["preferences"]["employer_account_email"]=="employer@example.com","employer account email saved to official field")
+
+ imp=ssave("inbox/import.json",{"identity.email":"alex@example.com","identity.preferred_name":"", "search.boards_reviewed":"none","profile_confirmed":True})
+ r=sc("import_form.py",imp)
+ check(sload("standard_answers.json")["identity"]["email"]=="alex@example.com" and sload("standard_answers.json")["identity"]["preferred_name"] is None,"importer merges answers and ignores blanks")
+ imp=ssave("inbox/import.json",{"preferences.account_creation":" ","identity.email":" ","preferences.employer_account_email":"not-an-email"})
+ sc("import_form.py",imp)
+ check(sload("standard_answers.json")["preferences"]["employer_account_email"]=="employer@example.com","invalid employer email rejected")
+ imp=ssave("inbox/import.json",{"search.boards_reviewed":"none","onboarding":{}})
+ o=sload("onboarding.json");o["boards_reviewed"]=None;ssave("onboarding.json",o)
+ sc("import_form.py",imp)
+ check(sload("onboarding.json")["boards_reviewed"] is True,"importer accepts no company boards")
+ check(sload("onboarding.json")["profile_confirmed"] is False,"setup cards and importer never confirm profile")
+ check(not list((sr/"inbox").glob("tmp*.json")),"temporary import files removed")
+
+ # Complete synthetic profile and board snapshots.
+ import datetime
+ (sr/"master_resume.md").write_text("""# Alex Example
+
+## Contact
+- Name: Alex Example
+- City and region for resume: Springfield, Example State
+- Phone: 555-0100
+- Email: alex@example.com
+- Public links (LinkedIn, portfolio, code hosting, website): None
+
+## Professional Summary
+Inventory coordinator who manages inventory, purchasing, and supplier records for warehouses.
+
+## Work Experience (Canonical)
+### Role 1
+- Employer: Example Warehouse
+- Exact title: Inventory Coordinator
+- Start date: 2020-01
+- End date: Present
+- Verified responsibilities and achievements:
+  - Managed inventory and purchasing.
+
+## Skills
+- Operations: inventory, purchasing
+
+## Education
+### School 1
+- Institution: Example College
+- Credential or coursework: Certificate
+
+## Certifications and Licenses
+- None
+
+## Verified Extras
+None
+
+## Never Claim
+- RestrictedCredential
+
+## Needs Confirmation
+- UnconfirmedSkill
+""")
+ populate(sr)
+ a2=sload("standard_answers.json")
+ o=sload("onboarding.json");o["profile_confirmed"]=True;ssave("onboarding.json",o)
+ r=sc("profile_check.py","--json",ok=False)
+ report={p["profile"]:p for p in json.loads(r.stdout)["profiles"]}
+ check(report["master"]["status"]=="complete","complete synthetic master: "+str(report["master"]["issues"]))
+ snap={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+  "headline":"Inventory Coordinator",
+  "summary":"Inventory coordinator who manages inventory, purchasing, and supplier records for warehouses.",
+  "work_history":[{"title":"Inventory Coordinator","company":"Example Warehouse","location":"Springfield","start":"2020-01","end":"Present","description":"Managed inventory and purchasing."}],
+  "education":[{"school":"Example College","degree":"Certificate","field":"","start":"","end":""}],
+  "skills":["inventory","purchasing"],"certifications":[],"location":"Springfield",
+  "preferences":{"job_titles":["Inventory Coordinator"]},"resume_uploaded":True,"visibility":"public"}
+ ssave("profiles/indeed.json",dict(snap,platform="indeed"))
+ ssave("profiles/linkedin.json",dict(snap,platform="linkedin"))
+ before={str(p):p.read_bytes() for p in [sr/"master_resume.md",sr/"standard_answers.json",sr/"profiles/indeed.json"]}
+ r=sc("profile_check.py","--json",ok=False)
+ check(r.returncode==0 and json.loads(r.stdout)["overall"]=="complete","complete profiles pass: "+r.stdout)
+ bad=dict(snap,platform="indeed",summary="",skills=["inventory","RestrictedCredential","UnconfirmedSkill","Welding"])
+ ssave("profiles/indeed.json",bad)
+ r=sc("profile_check.py","--json","--platform","indeed",ok=False)
+ b=json.loads(r.stdout)["profiles"][1]
+ check(r.returncode==1 and b["status"]=="incomplete","incomplete board profile flagged")
+ check(b["skills"]["verified_missing_on_board"]==["purchasing"] and b["skills"]["board_not_in_master"]==["Welding"]
+  and b["skills"]["never_claim_on_board"]==["RestrictedCredential"] and b["skills"]["needs_confirmation_on_board"]==["UnconfirmedSkill"],"board skill gaps and restricted claims flagged")
+ ssave("profiles/linkedin.json",{"platform":"linkedin"})
+ r=sc("profile_check.py","--json","--platform","linkedin",ok=False)
+ check(r.returncode==1 and any(i["item"]=="snapshot fields" for i in json.loads(r.stdout)["profiles"][1]["issues"]),"uncaptured snapshot fields flagged")
+ (sr/"profiles/linkedin.json").write_text("{bad json")
+ r=sc("profile_check.py","--json","--platform","linkedin",ok=False)
+ check(r.returncode==1 and json.loads(r.stdout)["profiles"][1]["status"]=="incomplete","invalid snapshot flagged")
+ a2=sload("standard_answers.json")
+ a2["preferences"]["platforms"]=["indeed","linkedin","glassdoor"];ssave("standard_answers.json",a2)
+ r=sc("profile_check.py","--json","--stale-days","0",ok=False)
+ check("glassdoor" in [p["profile"] for p in json.loads(r.stdout)["profiles"]],"enabled Glassdoor profile checked")
+ check((sr/"master_resume.md").read_bytes()==before[str(sr/"master_resume.md")],"profile check does not edit master profile")
+
+ # Skill crossover and deferred jobs.
+ a2=load("standard_answers.json")
+ a2["education"]["skill_years"].update(RestrictedCredential=1,UnconfirmedSkill=1,Excel=1)
+ save("standard_answers.json",a2)
+ def job(n,title,desc=None,**kw):
+  c={"id":"x"+str(n),"title":title,"company":"Crossover Example "+str(n),"location":"Springfield",
+     "url":"https://example.com/crossover/"+str(n),"platform":"ats","salary":"$90,000 - $100,000 a year"}
+  if desc is not None:c["description"]=desc
+  c.update(kw);return c
+ xcards=[
+  job(1,"Operations Associate","Manage inventory and purchasing."),
+  job(2,"Office Assistant","Manage inventory. Excellent communication."),
+  job(3,"Store Associate"),
+  job(4,"Store Intern","Manage inventory and purchasing."),
+  job(5,"Logistics Assistant","Manage inventory and purchasing.",salary="$10 an hour"),
+  job(6,"Warehouse Assistant","Manage inventory and purchasing."),
+  job(7,"Dispatch Assistant","RestrictedCredential and UnconfirmedSkill."),
+  job(8,"Shipping Assistant")]
+ save("runs/x.json",xcards)
+ run("bulk_triage.py","--cards",root/"runs/x.json","--out",root/"runs/xj.json","--candidates",root/"runs/xc.json")
+ xj={j["id"]:j for j in load("runs/xj.json")}
+ xc={c["id"]:c for c in load("runs/xc.json")}
+ check(set(xc)=={"x1","x3","x6","x8"},"triage keeps crossover and pending cards: "+str(sorted(xc)))
+ check(xc["x3"].get("crossover_pending") is True and xc["x1"].get("skill_crossover")==["inventory","purchasing"],"triage marks crossover and pending cards")
+ check(all(xj[k]["status"]=="skipped" for k in ("x2","x4","x5","x7")),"triage skips nonoverlap, excluded, low-pay, and restricted-only cards")
+ cfg=load("job_configs/general.json")
+ def judgment(cid,status):
+  return {"id":cid,"category":"general","components":{k:9 for k in cfg["scoring_weights"]},"status":status,"reason":"Synthetic review"}
+ save("runs/xdecisions_in.json",[judgment("x1","to_apply"),judgment("x6","skipped")])
+ xargs=["--cards",root/"runs/x.json","--judgments",root/"runs/xdecisions_in.json","--out",root/"runs/xdecisions.json"]
+ run("score_decide.py",*xargs)
+ xd={d["id"]:d for d in load("runs/xdecisions.json")}
+ check(xd["x1"]["status"]=="manual_review" and xd["x1"]["reason"].startswith("skill crossover:") and xd["x1"]["skill_crossover"]==["inventory","purchasing"],"crossover never auto-applies")
+ check(all(xd[k]["status"]=="skipped" for k in ("x2","x4","x5","x6","x7")),"crossover respects hard rules and reviewer skips: "+str({k:(v["status"],v["reason"]) for k,v in xd.items()}))
+ check("x3" not in xd and "x8" not in xd and {d["id"] for d in load("runs/xdecisions.crossover_deferred.json")}=={"x3","x8"},"cards without descriptions deferred")
+ run("bulk_append.py","--decisions",root/"runs/xdecisions.json")
+ r=run("bulk_append.py","--decisions",root/"runs/xdecisions.json")
+ with (root/"application_log.csv").open() as f:
+  urls=[row["url"] for row in csv.DictReader(f)]
+ check(urls.count(xcards[0]["url"])==1 and xcards[2]["url"] not in urls and xcards[7]["url"] not in urls,"crossover logged once and deferred jobs unlogged")
+ r=run("run_summary.py","--decisions",root/"runs/xdecisions.json","--out",root/"runs/xsummary.md")
+ check("Skill crossover: 1 (1 in manual review" in r.stdout and "Skill crossover not checked yet (description unavailable, not logged): 2" in r.stdout,"summary reports crossover and deferred jobs")
+ deferred=load("runs/xdecisions.crossover_deferred.json")
+ check(all(d.get("salary")=="$90,000 - $100,000 a year" for d in deferred),"deferred cards retain original details")
+ for d in deferred:
+  d["description"]="Manage inventory and purchasing." if d["id"]=="x3" else "Deliver packages."
+ save("runs/xdeferred.json",deferred)
+ run("prefilter_fresh.py","--cards",root/"runs/xdeferred.json","--out",root/"runs/xlater.json")
+ check(len(load("runs/xlater.json"))==2,"deferred cards remain available to later runs")
+ run("score_decide.py","--cards",root/"runs/xlater.json","--judgments",save("runs/empty.json",[]),"--out",root/"runs/xlater_decisions.json")
+ later={d["id"]:d for d in load("runs/xlater_decisions.json")}
+ check(later["x3"]["status"]=="manual_review" and later["x8"]["status"]=="skipped" and load("runs/xlater_decisions.crossover_deferred.json")==[],"deferred cards decided after descriptions arrive")
+ cfg["skill_crossover"]={"enabled":False,"min_overlap":2};save("job_configs/general.json",cfg)
+ run("score_decide.py","--cards",save("runs/xoff.json",[job(9,"Operations Associate","Manage inventory and purchasing.")]),
+     "--judgments",save("runs/xoffj.json",[judgment("x9","to_apply")]),"--out",root/"runs/xoffd.json")
+ check(load("runs/xoffd.json")[0]["status"]=="skipped","disabling crossover restores skipping")
+ cfg["skill_crossover"]={"enabled":True,"min_overlap":2};save("job_configs/general.json",cfg)
+
+ af["https://boards-api.greenhouse.io/v1/boards/example/jobs?content=true"]["jobs"].extend([
+  {"title":"Operations Associate","location":{"name":"Springfield"},"absolute_url":"https://example.com/ats/cross","content":"<p>Manage inventory and purchasing.</p>"},
+  {"title":"Office Assistant","location":{"name":"Springfield"},"absolute_url":"https://example.com/ats/none","content":"<p>Answer telephones.</p>"},
+  {"title":"Operations Helper","location":{"name":"Elsewhere"},"absolute_url":"https://example.com/ats/far","content":"<p>Manage inventory and purchasing.</p>"}])
+ r=run("ats_scan.py",root/"runs/atsx","--fixture",save("runs/atsx_fixture.json",af))
+ ax={c["url"] for c in load("runs/atsx/hits.json")}
+ check("https://example.com/ats/cross" in ax and "https://example.com/ats/none" not in ax and "https://example.com/ats/far" not in ax and "crossover candidates kept" in r.stdout,"ATS scan keeps eligible crossover jobs only")
+
+ # The setup skill alone can initialize a workspace from its fallback bundle.
+ alone=temp/"alone";shutil.copytree(P/"jobkit-setup",alone/"jobkit-setup",ignore=shutil.ignore_patterns("__pycache__"))
+ ar=temp/"alone-workspace"
+ run(alone/"jobkit-setup/scripts/init_workspace.sh",ar)
+ check((ar/"tools/setup_cards.json").is_file() and (ar/"tools/profile_check.py").is_file() and (ar/"tools/skill_crossover.py").is_file(),"fallback bundle installs all new tools")
+ for bundle_file in sorted((P/"jobkit-setup/assets/bundle").rglob("*")):
+  if bundle_file.is_file() and "__pycache__" not in bundle_file.parts:
+   original=P/bundle_file.relative_to(P/"jobkit-setup/assets/bundle")
+   if not original.is_file() or original.read_bytes()!=bundle_file.read_bytes():
+    raise AssertionError("Fallback bundle differs: "+str(bundle_file))
+ check(True,"fallback bundle matches source skills")
+ for sk,name in (("jobkit-profile-check","profile_check.py"),("jobkit-score-decide","skill_crossover.py"),("jobkit-ats-sweep","ats_scan.py")):
+  check((P/"jobkit-setup/assets/bundle"/sk/"scripts"/name).is_file(),"fallback bundle contains "+name)
+
+
  m=root/"master_resume.md";m.chmod(0o644);m.write_text(m.read_text()+"\nChanged synthetic content.\n")
  check(run("validate_setup.py",ok=False).returncode==1,"changed master requires reconfirmation")
  print(f"ALL TESTS PASSED: {count} checks")

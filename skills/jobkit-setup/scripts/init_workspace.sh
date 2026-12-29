@@ -21,7 +21,7 @@ a=ap.parse_args()
 here=Path(os.environ["JOBBOT_INIT_DIR"]).resolve()
 root=Path(a.root).expanduser().resolve()
 names=["jobkit-setup","jobkit-indeed-scan","jobkit-tailored-apply","jobkit-score-decide",
-       "jobkit-linkedin-scan","jobkit-ats-sweep","jobkit-email-alerts"]
+       "jobkit-linkedin-scan","jobkit-ats-sweep","jobkit-email-alerts","jobkit-profile-check"]
 search=[Path(x).expanduser().resolve() for x in a.skills_dir]
 search += [here.parent.parent]
 
@@ -56,6 +56,9 @@ for name in names:
    dest=Path("tools")/p.name
   if str(dest) in seen:sys.exit("Duplicate installed filename: "+str(dest))
   seen.add(str(dest));copies.append((p,dest))
+
+cards=found["jobkit-setup"]/"scripts"/"setup_cards.json"
+copies.append((cards,Path("tools/setup_cards.json")))
 
 data=[
  (ref/"profile_template.md",Path("master_resume.md")),

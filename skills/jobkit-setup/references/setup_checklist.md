@@ -223,6 +223,7 @@ Stored under `preferences` in `standard_answers.json`.
 | `preferences.daily_application_limit` | What is the maximum number of applications per day? | Required |
 | `preferences.review_before_submit` | Should the bot show you each completed application before final submission? | Required |
 | `preferences.account_creation` | May the bot create employer-site accounts using your vault-generated passwords, or must you create them? | Required |
+| `preferences.employer_account_email` | Which email should be used for employer-site (ATS) accounts? | Required before creating an employer account |
 | `preferences.application_email_same_as_alerts` | Will job-alert emails arrive in the same email account used for applications? | Required |
 | `preferences.alert_source` | Should job alerts go to the bot's own email inbox (`bot_inbox`, default, no connector needed) or a connected Gmail (`gmail`)? | Required |
 | `preferences.alert_email` | Which address receives the alerts (the bot's `+jobs` address, or the Gmail address)? | Required |
@@ -256,7 +257,7 @@ Create one file per job category in `<root>/job_configs/`, starting from `job_co
 | A4 | User signs in to Glassdoor or any other chosen job board. | Required if that platform is enabled |
 | A5 | User creates daily Indeed alerts for each keyword and location combination, delivered to the connected mailbox. | Required if email alerts are enabled |
 | A6 | User optionally creates LinkedIn job alerts to the same mailbox. | Optional |
-| A7 | Choose the account email for employer ATS accounts and whether the user permits creating them with vault-generated passwords. | Required |
+| A7 | Choose the account email for employer ATS accounts (`preferences.employer_account_email`) and whether the user permits creating them with vault-generated passwords (`preferences.account_creation`). | Required |
 | A8 | Sign in to individual employer ATS sites when a specific application needs one. | When needed |
 | A9 | User approves the routine schedule and the email-trigger routine, or records that they only want manual runs. | Required |
 

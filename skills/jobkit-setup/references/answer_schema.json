@@ -654,6 +654,11 @@
     "type": "text",
     "question": "May the bot create employer-site accounts using your vault-generated passwords, or must you create them?"
   },
+  "preferences.employer_account_email": {
+    "required": false,
+    "type": "text",
+    "question": "Which email should be used for employer-site (ATS) accounts?"
+  },
   "preferences.application_email_same_as_alerts": {
     "required": true,
     "type": "yesno",

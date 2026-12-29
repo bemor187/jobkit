@@ -1,0 +1,3192 @@
+{
+  "version": 1,
+  "note": "Question cards for setup. kind=card is sent with SendQuestion; kind=chat is asked in chat. {i} is the zero-based index and {n} the one-based number of a repeatable entry. Control questions (add_another) are kept in inbox/setup_cards_state.json only.",
+  "cards": [
+    {
+      "id": "resume_source",
+      "title": "Resume source",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "resume.source",
+          "prompt": "Will you upload a resume, share your LinkedIn profile, or start from scratch?",
+          "options": [
+            {
+              "label": "Upload a resume",
+              "value": "resume.source=existing_resume"
+            },
+            {
+              "label": "Share my LinkedIn profile",
+              "value": "resume.source=linkedin_profile"
+            },
+            {
+              "label": "Start from scratch",
+              "value": "resume.source=from_scratch"
+            }
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "id": "resume_contact",
+      "title": "Resume contact details and summary",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "resume.pasted_text",
+          "prompt": "Paste or attach your resume or LinkedIn profile text (optional).",
+          "optional": true,
+          "showIf": {
+            "key": "resume.source",
+            "in": [
+              "existing_resume",
+              "linkedin_profile"
+            ]
+          }
+        },
+        {
+          "key": "resume.contact.name",
+          "prompt": "What name may appear on submitted documents?"
+        },
+        {
+          "key": "resume.contact.location",
+          "prompt": "What city and region may appear on submitted documents?"
+        },
+        {
+          "key": "resume.contact.phone",
+          "prompt": "What phone number may appear on submitted documents?"
+        },
+        {
+          "key": "resume.contact.email",
+          "prompt": "What email may appear on submitted documents?"
+        },
+        {
+          "key": "resume.summary",
+          "prompt": "What short professional summary describes you?"
+        }
+      ],
+      "note": "If a resume was uploaded or emailed, prefill these from it and confirm each fact."
+    },
+    {
+      "id": "resume_links_history",
+      "title": "Resume links and work history",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "resume.contact.links",
+          "prompt": "Which public links may appear on submitted documents?",
+          "options": [
+            {
+              "label": "None",
+              "value": "resume.contact.links=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "resume.no_work_history",
+          "prompt": "Do you have any work history to list (including self-employment)?",
+          "options": [
+            {
+              "label": "Yes, I have work history",
+              "value": "resume.no_work_history=no"
+            },
+            {
+              "label": "No work history",
+              "value": "resume.no_work_history=yes"
+            }
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "id": "resume_job",
+      "title": "Job {n}",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "resume.jobs[{i}].employer",
+          "prompt": "Exact employer"
+        },
+        {
+          "key": "resume.jobs[{i}].title",
+          "prompt": "Exact title"
+        },
+        {
+          "key": "resume.jobs[{i}].location",
+          "prompt": "Location"
+        },
+        {
+          "key": "resume.jobs[{i}].employment_type",
+          "prompt": "Employment type"
+        },
+        {
+          "key": "resume.jobs[{i}].start_date",
+          "prompt": "Start date (YYYY-MM or YYYY)"
+        },
+        {
+          "key": "resume.jobs[{i}].end_date",
+          "prompt": "End date (YYYY-MM, YYYY, or Present)"
+        },
+        {
+          "key": "resume.jobs[{i}].reason_for_leaving",
+          "prompt": "Reason for leaving"
+        },
+        {
+          "key": "resume.jobs[{i}].may_contact",
+          "prompt": "May this employer or supervisor be contacted? (yes/no)"
+        }
+      ],
+      "repeat": "resume.jobs",
+      "role": "template",
+      "skipIf": {
+        "key": "resume.no_work_history",
+        "in": [
+          "yes"
+        ]
+      },
+      "note": "Include self-employment and concurrent roles."
+    },
+    {
+      "id": "resume_job_details",
+      "title": "Job {n}: duties and achievements",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "resume.jobs[{i}].responsibilities",
+          "prompt": "Responsibilities"
+        },
+        {
+          "key": "resume.jobs[{i}].achievements",
+          "prompt": "Verified achievements"
+        }
+      ],
+      "repeat": "resume.jobs",
+      "role": "part",
+      "skipIf": {
+        "key": "resume.no_work_history",
+        "in": [
+          "yes"
+        ]
+      }
+    },
+    {
+      "id": "resume_job_more",
+      "title": "Add another job?",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "resume.jobs.add_another",
+          "prompt": "Add another job?",
+          "options": [
+            {
+              "label": "Yes, add another",
+              "value": "resume.jobs.add_another=yes"
+            },
+            {
+              "label": "No, that's all",
+              "value": "resume.jobs.add_another=no"
+            }
+          ],
+          "allowCustom": false
+        }
+      ],
+      "repeat": "resume.jobs",
+      "role": "more",
+      "control": true,
+      "skipIf": {
+        "key": "resume.no_work_history",
+        "in": [
+          "yes"
+        ]
+      }
+    },
+    {
+      "id": "resume_skills",
+      "title": "Skill group {n}",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "resume.skills[{i}].group",
+          "prompt": "Skill area"
+        },
+        {
+          "key": "resume.skills[{i}].skills",
+          "prompt": "Skills in this area, with verified years and proficiency where known"
+        }
+      ],
+      "repeat": "resume.skills",
+      "role": "template"
+    },
+    {
+      "id": "resume_skills_more",
+      "title": "Add another skill group?",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "resume.skills.add_another",
+          "prompt": "Add another skill group?",
+          "options": [
+            {
+              "label": "Yes, add another",
+              "value": "resume.skills.add_another=yes"
+            },
+            {
+              "label": "No, that's all",
+              "value": "resume.skills.add_another=no"
+            }
+          ],
+          "allowCustom": false
+        }
+      ],
+      "repeat": "resume.skills",
+      "role": "more",
+      "control": true
+    },
+    {
+      "id": "resume_education_none",
+      "title": "Education",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "resume.no_education",
+          "prompt": "Do you have any schools or education to list?",
+          "options": [
+            {
+              "label": "Yes, I have education to list",
+              "value": "resume.no_education=no"
+            },
+            {
+              "label": "No education to list",
+              "value": "resume.no_education=yes"
+            }
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "id": "resume_school",
+      "title": "School {n}",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "resume.schools[{i}].institution",
+          "prompt": "School"
+        },
+        {
+          "key": "resume.schools[{i}].credential",
+          "prompt": "Credential or coursework (say if no degree was earned)"
+        },
+        {
+          "key": "resume.schools[{i}].field_of_study",
+          "prompt": "Field of study"
+        },
+        {
+          "key": "resume.schools[{i}].location",
+          "prompt": "Location"
+        },
+        {
+          "key": "resume.schools[{i}].dates",
+          "prompt": "Start and end dates"
+        },
+        {
+          "key": "resume.schools[{i}].status",
+          "prompt": "Completion status"
+        }
+      ],
+      "repeat": "resume.schools",
+      "role": "template",
+      "skipIf": {
+        "key": "resume.no_education",
+        "in": [
+          "yes"
+        ]
+      }
+    },
+    {
+      "id": "resume_school_more",
+      "title": "Add another school?",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "resume.schools.add_another",
+          "prompt": "Add another school?",
+          "options": [
+            {
+              "label": "Yes, add another",
+              "value": "resume.schools.add_another=yes"
+            },
+            {
+              "label": "No, that's all",
+              "value": "resume.schools.add_another=no"
+            }
+          ],
+          "allowCustom": false
+        }
+      ],
+      "repeat": "resume.schools",
+      "role": "more",
+      "control": true,
+      "skipIf": {
+        "key": "resume.no_education",
+        "in": [
+          "yes"
+        ]
+      }
+    },
+    {
+      "id": "resume_certifications_none",
+      "title": "Certifications",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "resume.no_certifications",
+          "prompt": "Do you have any certifications, licenses, or training to list?",
+          "options": [
+            {
+              "label": "Yes, I have some to list",
+              "value": "resume.no_certifications=no"
+            },
+            {
+              "label": "None to list",
+              "value": "resume.no_certifications=yes"
+            }
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "id": "resume_certification",
+      "title": "Certification {n}",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "resume.certifications[{i}].name",
+          "prompt": "Name"
+        },
+        {
+          "key": "resume.certifications[{i}].issuer",
+          "prompt": "Issuer"
+        },
+        {
+          "key": "resume.certifications[{i}].issue_date",
+          "prompt": "Issue date"
+        },
+        {
+          "key": "resume.certifications[{i}].expiration",
+          "prompt": "Expiration (or \"does not expire\")"
+        },
+        {
+          "key": "resume.certifications[{i}].status",
+          "prompt": "Status (optional)"
+        }
+      ],
+      "repeat": "resume.certifications",
+      "role": "template",
+      "skipIf": {
+        "key": "resume.no_certifications",
+        "in": [
+          "yes"
+        ]
+      }
+    },
+    {
+      "id": "resume_certification_more",
+      "title": "Add another certification?",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "resume.certifications.add_another",
+          "prompt": "Add another certification?",
+          "options": [
+            {
+              "label": "Yes, add another",
+              "value": "resume.certifications.add_another=yes"
+            },
+            {
+              "label": "No, that's all",
+              "value": "resume.certifications.add_another=no"
+            }
+          ],
+          "allowCustom": false
+        }
+      ],
+      "repeat": "resume.certifications",
+      "role": "more",
+      "control": true,
+      "skipIf": {
+        "key": "resume.no_certifications",
+        "in": [
+          "yes"
+        ]
+      }
+    },
+    {
+      "id": "resume_extras",
+      "title": "Extras and private facts",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "resume.extras.projects",
+          "prompt": "Projects that may be used?",
+          "options": [
+            {
+              "label": "None",
+              "value": "resume.extras.projects=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "resume.extras.volunteer_military_training",
+          "prompt": "Volunteer work, military service, or training?",
+          "options": [
+            {
+              "label": "None",
+              "value": "resume.extras.volunteer_military_training=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "resume.extras.publications_awards",
+          "prompt": "Publications, awards, or credits?",
+          "options": [
+            {
+              "label": "None",
+              "value": "resume.extras.publications_awards=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "resume.extras.languages",
+          "prompt": "Languages and proficiency?",
+          "options": [
+            {
+              "label": "None",
+              "value": "resume.extras.languages=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "resume.private_information",
+          "prompt": "Confidential facts that must never appear in documents?",
+          "options": [
+            {
+              "label": "None",
+              "value": "resume.private_information=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "resume.tailoring_preferences",
+          "prompt": "Tailoring preferences? (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "resume.tailoring_preferences=none"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "identity_name",
+      "title": "Legal name",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "identity.legal_first_name",
+          "prompt": "What is your legal first name?"
+        },
+        {
+          "key": "identity.legal_last_name",
+          "prompt": "What is your legal last name?"
+        },
+        {
+          "key": "identity.preferred_name",
+          "prompt": "What preferred name should appear on resumes and forms?"
+        }
+      ]
+    },
+    {
+      "id": "identity_contact",
+      "title": "Contact details and address",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "identity.email",
+          "prompt": "Which email should employers use to contact you?"
+        },
+        {
+          "key": "identity.phone",
+          "prompt": "What phone number should go on applications, including country code?"
+        },
+        {
+          "key": "identity.address_line1",
+          "prompt": "What is your street address?"
+        },
+        {
+          "key": "identity.address_line2",
+          "prompt": "Apartment, unit, or second address line? (\"none\" if none)"
+        },
+        {
+          "key": "identity.city",
+          "prompt": "What city do you live in?"
+        },
+        {
+          "key": "identity.state",
+          "prompt": "What state, province, or region do you live in?"
+        },
+        {
+          "key": "identity.postal_code",
+          "prompt": "What is your postal or ZIP code?"
+        },
+        {
+          "key": "identity.country",
+          "prompt": "What country do you live in?"
+        }
+      ]
+    },
+    {
+      "id": "identity_other",
+      "title": "Phone type, time zone, names, links, and other details",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "identity.phone_type",
+          "prompt": "Is your phone mobile, home, or work?",
+          "options": [
+            {
+              "label": "Mobile",
+              "value": "identity.phone_type=mobile"
+            },
+            {
+              "label": "Home",
+              "value": "identity.phone_type=home"
+            },
+            {
+              "label": "Work",
+              "value": "identity.phone_type=work"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "identity.timezone",
+          "prompt": "What is your time zone? (IANA name)",
+          "options": [
+            {
+              "label": "Eastern (America/New_York)",
+              "value": "identity.timezone=America/New_York"
+            },
+            {
+              "label": "Central (America/Chicago)",
+              "value": "identity.timezone=America/Chicago"
+            },
+            {
+              "label": "Mountain (America/Denver)",
+              "value": "identity.timezone=America/Denver"
+            },
+            {
+              "label": "Pacific (America/Los_Angeles)",
+              "value": "identity.timezone=America/Los_Angeles"
+            },
+            {
+              "label": "UK (Europe/London)",
+              "value": "identity.timezone=Europe/London"
+            },
+            {
+              "label": "UTC",
+              "value": "identity.timezone=UTC"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "identity.previous_addresses",
+          "prompt": "Previous addresses to provide if a form asks? (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "identity.previous_addresses=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "identity.links",
+          "prompt": "Which public links may be shared (LinkedIn, GitHub, portfolio, website)? Type URLs labeled by site.",
+          "options": [
+            {
+              "label": "None",
+              "value": "identity.links=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "identity.near_major_airport",
+          "prompt": "Do you live near a major airport? Which one? (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "identity.near_major_airport=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "identity.legal_middle_name",
+          "prompt": "What is your legal middle name?",
+          "options": [
+            {
+              "label": "None",
+              "value": "identity.legal_middle_name=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "identity.suffix",
+          "prompt": "Do you use a name suffix, such as Jr. or III? (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "identity.suffix=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "identity.previous_names",
+          "prompt": "Any previous or alternate names? (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "identity.previous_names=none"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "eligibility_basics",
+      "title": "Work eligibility",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "eligibility.minimum_age_eligible",
+          "prompt": "Are you at least 18, or otherwise old enough for the jobs sought?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "eligibility.minimum_age_eligible=yes"
+            },
+            {
+              "label": "No",
+              "value": "eligibility.minimum_age_eligible=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "eligibility.requires_sponsorship_now",
+          "prompt": "Do you need employer sponsorship now?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "eligibility.requires_sponsorship_now=yes"
+            },
+            {
+              "label": "No",
+              "value": "eligibility.requires_sponsorship_now=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "eligibility.requires_sponsorship_future",
+          "prompt": "Will you need sponsorship in the future?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "eligibility.requires_sponsorship_future=yes"
+            },
+            {
+              "label": "No",
+              "value": "eligibility.requires_sponsorship_future=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "eligibility.e_verify_consent",
+          "prompt": "May you authorize employment eligibility verification such as E-Verify?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "eligibility.e_verify_consent=yes"
+            },
+            {
+              "label": "No",
+              "value": "eligibility.e_verify_consent=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "eligibility.willing_to_obtain_clearance",
+          "prompt": "Are you willing to undergo a clearance or security investigation?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "eligibility.willing_to_obtain_clearance=yes"
+            },
+            {
+              "label": "No",
+              "value": "eligibility.willing_to_obtain_clearance=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "eligibility.clearance",
+          "prompt": "What security clearance do you currently hold?",
+          "options": [
+            {
+              "label": "None",
+              "value": "eligibility.clearance=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "eligibility.government_employment",
+          "prompt": "Have you worked for a government, held public office, or served in the military?",
+          "options": [
+            {
+              "label": "None",
+              "value": "eligibility.government_employment=none"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "eligibility_details",
+      "title": "Citizenship and authorization",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "eligibility.citizenship",
+          "prompt": "What is your citizenship or nationality for employment forms?"
+        },
+        {
+          "key": "eligibility.authorized_countries",
+          "prompt": "In which countries are you legally authorized to work?"
+        },
+        {
+          "key": "eligibility.work_authorization_details",
+          "prompt": "What type of work authorization do you have, and does it restrict employers or expire? (No document numbers)"
+        },
+        {
+          "key": "eligibility.export_control_status",
+          "prompt": "What is your export-control status, such as being a U.S. person under ITAR/EAR?"
+        }
+      ]
+    },
+    {
+      "id": "compensation_amounts",
+      "title": "Pay",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "compensation.desired_annual",
+          "prompt": "What annual pay do you want entered on applications?"
+        },
+        {
+          "key": "compensation.desired_hourly",
+          "prompt": "What hourly pay do you want entered for hourly or contract work?"
+        },
+        {
+          "key": "compensation.floor_annual",
+          "prompt": "What is your absolute minimum annual pay?"
+        },
+        {
+          "key": "compensation.floor_hourly",
+          "prompt": "What is your absolute minimum hourly pay?"
+        }
+      ]
+    },
+    {
+      "id": "compensation_rules",
+      "title": "Pay currency and rules",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "compensation.currency",
+          "prompt": "Which currency should be used for pay?",
+          "options": [
+            {
+              "label": "US dollar (USD)",
+              "value": "compensation.currency=USD"
+            },
+            {
+              "label": "Canadian dollar (CAD)",
+              "value": "compensation.currency=CAD"
+            },
+            {
+              "label": "Euro (EUR)",
+              "value": "compensation.currency=EUR"
+            },
+            {
+              "label": "British pound (GBP)",
+              "value": "compensation.currency=GBP"
+            },
+            {
+              "label": "Australian dollar (AUD)",
+              "value": "compensation.currency=AUD"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "compensation.hours_per_year",
+          "prompt": "How many paid hours per year convert hourly to annual pay?",
+          "options": [
+            {
+              "label": "2080 (40 h x 52, default)",
+              "value": "compensation.hours_per_year=2080"
+            },
+            {
+              "label": "1950 (37.5 h x 52)",
+              "value": "compensation.hours_per_year=1950"
+            },
+            {
+              "label": "1820 (35 h x 52)",
+              "value": "compensation.hours_per_year=1820"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "compensation.form_pay_rule",
+          "prompt": "On forms, what pay should be entered?",
+          "options": [
+            {
+              "label": "Desired pay",
+              "value": "compensation.form_pay_rule=desired pay"
+            },
+            {
+              "label": "Pay floor",
+              "value": "compensation.form_pay_rule=floor pay"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "compensation.current_pay_disclosure",
+          "prompt": "If asked for current or previous pay, what should be answered?",
+          "options": [
+            {
+              "label": "Decline",
+              "value": "compensation.current_pay_disclosure=decline"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "compensation.acceptable_pay_types",
+          "prompt": "Which pay types do you accept?",
+          "options": [
+            {
+              "label": "Salary",
+              "value": "compensation.acceptable_pay_types=salary"
+            },
+            {
+              "label": "Hourly",
+              "value": "compensation.acceptable_pay_types=hourly"
+            },
+            {
+              "label": "Contract",
+              "value": "compensation.acceptable_pay_types=contract"
+            },
+            {
+              "label": "Commission",
+              "value": "compensation.acceptable_pay_types=commission"
+            },
+            {
+              "label": "Equity",
+              "value": "compensation.acceptable_pay_types=equity"
+            }
+          ],
+          "allowCustom": true,
+          "multiSelect": true
+        },
+        {
+          "key": "compensation.minimum_benefits",
+          "prompt": "Benefits or conditions you require?",
+          "options": [
+            {
+              "label": "None",
+              "value": "compensation.minimum_benefits=none"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "location_base",
+      "title": "Location",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "location.home_base",
+          "prompt": "What city and region is the center of your job search?"
+        },
+        {
+          "key": "location.local_areas",
+          "prompt": "Which cities and towns fall within your commuting radius?"
+        },
+        {
+          "key": "location.remote_regions",
+          "prompt": "From which country or regions must remote jobs allow you to work?"
+        }
+      ]
+    },
+    {
+      "id": "location_arrangements",
+      "title": "Commute, work arrangements, and travel",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "location.local_radius_miles",
+          "prompt": "How far can you commute, in miles?",
+          "options": [
+            {
+              "label": "Remote only (0 miles)",
+              "value": "location.local_radius_miles=0"
+            },
+            {
+              "label": "10 miles",
+              "value": "location.local_radius_miles=10"
+            },
+            {
+              "label": "25 miles",
+              "value": "location.local_radius_miles=25"
+            },
+            {
+              "label": "50 miles",
+              "value": "location.local_radius_miles=50"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "location.max_commute_minutes",
+          "prompt": "What is your maximum one-way commute?",
+          "options": [
+            {
+              "label": "15 minutes",
+              "value": "location.max_commute_minutes=15"
+            },
+            {
+              "label": "30 minutes",
+              "value": "location.max_commute_minutes=30"
+            },
+            {
+              "label": "45 minutes",
+              "value": "location.max_commute_minutes=45"
+            },
+            {
+              "label": "60 minutes",
+              "value": "location.max_commute_minutes=60"
+            },
+            {
+              "label": "90 minutes",
+              "value": "location.max_commute_minutes=90"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "location.accept_remote",
+          "prompt": "Do you accept fully remote jobs?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "location.accept_remote=yes"
+            },
+            {
+              "label": "No",
+              "value": "location.accept_remote=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "location.accept_hybrid",
+          "prompt": "Do you accept hybrid jobs within your radius?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "location.accept_hybrid=yes"
+            },
+            {
+              "label": "No",
+              "value": "location.accept_hybrid=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "location.accept_onsite",
+          "prompt": "Do you accept onsite jobs within your radius?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "location.accept_onsite=yes"
+            },
+            {
+              "label": "No",
+              "value": "location.accept_onsite=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "location.willing_to_relocate",
+          "prompt": "Are you willing to relocate?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "location.willing_to_relocate=yes"
+            },
+            {
+              "label": "No",
+              "value": "location.willing_to_relocate=no"
+            }
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "id": "location_transport",
+      "title": "Travel, relocation, and transportation",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "location.overnight_travel",
+          "prompt": "Do you accept overnight or international travel?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "location.overnight_travel=yes"
+            },
+            {
+              "label": "No",
+              "value": "location.overnight_travel=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "location.passport",
+          "prompt": "Do you have a valid passport?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "location.passport=yes"
+            },
+            {
+              "label": "No",
+              "value": "location.passport=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "location.max_travel_percent",
+          "prompt": "Maximum percentage of work travel you accept?",
+          "options": [
+            {
+              "label": "0%",
+              "value": "location.max_travel_percent=0"
+            },
+            {
+              "label": "10%",
+              "value": "location.max_travel_percent=10"
+            },
+            {
+              "label": "25%",
+              "value": "location.max_travel_percent=25"
+            },
+            {
+              "label": "50%",
+              "value": "location.max_travel_percent=50"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "location.relocation_locations",
+          "prompt": "If willing to relocate, where, and is assistance required?",
+          "options": [
+            {
+              "label": "None",
+              "value": "location.relocation_locations=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "location.drivers_license",
+          "prompt": "Do you have a valid driver's license? (class and region if yes, no number)",
+          "options": [
+            {
+              "label": "No",
+              "value": "location.drivers_license=no"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "location.reliable_transportation",
+          "prompt": "Do you have reliable transportation, and can you drive for work or rent a car?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "location.reliable_transportation=yes"
+            },
+            {
+              "label": "No",
+              "value": "location.reliable_transportation=no"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "location.travel_documents",
+          "prompt": "Other travel ID, such as REAL ID? (optional, no numbers)",
+          "options": [
+            {
+              "label": "None",
+              "value": "location.travel_documents=none"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "availability_start",
+      "title": "Start and schedule",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "availability.start_notice",
+          "prompt": "How much notice do you need before starting?",
+          "options": [
+            {
+              "label": "Immediately",
+              "value": "availability.start_notice=immediately"
+            },
+            {
+              "label": "1 week",
+              "value": "availability.start_notice=1 week"
+            },
+            {
+              "label": "2 weeks",
+              "value": "availability.start_notice=2 weeks"
+            },
+            {
+              "label": "1 month",
+              "value": "availability.start_notice=1 month"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "availability.earliest_start_date",
+          "prompt": "Specific earliest start date, or based on notice?",
+          "options": [
+            {
+              "label": "Based on notice",
+              "value": "availability.earliest_start_date=based on notice"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "availability.employment_types",
+          "prompt": "Which employment types do you accept?",
+          "options": [
+            {
+              "label": "Full-time",
+              "value": "availability.employment_types=full-time"
+            },
+            {
+              "label": "Part-time",
+              "value": "availability.employment_types=part-time"
+            },
+            {
+              "label": "Contract",
+              "value": "availability.employment_types=contract"
+            },
+            {
+              "label": "Temporary",
+              "value": "availability.employment_types=temporary"
+            },
+            {
+              "label": "Internship",
+              "value": "availability.employment_types=internship"
+            },
+            {
+              "label": "Freelance",
+              "value": "availability.employment_types=freelance"
+            }
+          ],
+          "allowCustom": true,
+          "multiSelect": true
+        },
+        {
+          "key": "availability.available_days_hours",
+          "prompt": "Which days and hours can you work?",
+          "options": [
+            {
+              "label": "Weekdays, daytime",
+              "value": "availability.available_days_hours=weekdays, daytime"
+            },
+            {
+              "label": "Any day or hour",
+              "value": "availability.available_days_hours=any day or hour"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "availability.shifts",
+          "prompt": "Which shifts can you work?",
+          "options": [
+            {
+              "label": "Day",
+              "value": "availability.shifts=day"
+            },
+            {
+              "label": "Evening",
+              "value": "availability.shifts=evening"
+            },
+            {
+              "label": "Night",
+              "value": "availability.shifts=night"
+            },
+            {
+              "label": "Rotating",
+              "value": "availability.shifts=rotating"
+            },
+            {
+              "label": "Split",
+              "value": "availability.shifts=split"
+            }
+          ],
+          "allowCustom": true,
+          "multiSelect": true
+        }
+      ]
+    },
+    {
+      "id": "availability_conditions",
+      "title": "Schedule conditions",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "availability.weekends",
+          "prompt": "Can you work weekends?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "availability.weekends=yes"
+            },
+            {
+              "label": "No",
+              "value": "availability.weekends=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "availability.holidays",
+          "prompt": "Can you work holidays?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "availability.holidays=yes"
+            },
+            {
+              "label": "No",
+              "value": "availability.holidays=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "availability.overtime",
+          "prompt": "Can you work overtime or extended shifts?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "availability.overtime=yes"
+            },
+            {
+              "label": "No",
+              "value": "availability.overtime=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "availability.on_call",
+          "prompt": "Can you work on-call schedules?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "availability.on_call=yes"
+            },
+            {
+              "label": "No",
+              "value": "availability.on_call=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "availability.planned_time_off",
+          "prompt": "Planned time off soon after a possible start?",
+          "options": [
+            {
+              "label": "None",
+              "value": "availability.planned_time_off=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "availability.interview_availability",
+          "prompt": "When are you generally available for interviews? (optional)",
+          "options": [
+            {
+              "label": "Weekdays, business hours",
+              "value": "availability.interview_availability=weekdays, business hours"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "availability_physical",
+      "title": "Work environment and physical duties",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "availability.work_environment",
+          "prompt": "Which work environments do you accept?",
+          "options": [
+            {
+              "label": "Office",
+              "value": "availability.work_environment=office"
+            },
+            {
+              "label": "Home",
+              "value": "availability.work_environment=home"
+            },
+            {
+              "label": "Shop",
+              "value": "availability.work_environment=shop"
+            },
+            {
+              "label": "Outdoors",
+              "value": "availability.work_environment=outdoors"
+            },
+            {
+              "label": "Field",
+              "value": "availability.work_environment=field"
+            },
+            {
+              "label": "Heights",
+              "value": "availability.work_environment=heights"
+            }
+          ],
+          "allowCustom": true,
+          "multiSelect": true
+        },
+        {
+          "key": "availability.max_lift",
+          "prompt": "Maximum weight you can safely lift, with units?",
+          "options": [
+            {
+              "label": "None",
+              "value": "availability.max_lift=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "availability.physical_capabilities",
+          "prompt": "Can you stand, walk, climb, wear protective equipment, and do other physical duties?",
+          "options": [
+            {
+              "label": "No limits",
+              "value": "availability.physical_capabilities=no limits"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "availability.essential_functions",
+          "prompt": "Can you perform the essential functions of your target jobs, with or without accommodation?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "availability.essential_functions=yes"
+            },
+            {
+              "label": "No",
+              "value": "availability.essential_functions=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "availability.remote_setup",
+          "prompt": "Do you have the equipment, internet, and workspace for remote work?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "availability.remote_setup=yes"
+            },
+            {
+              "label": "No",
+              "value": "availability.remote_setup=no"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "availability.own_tools",
+          "prompt": "Do you have your own tools or equipment for work? (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "availability.own_tools=none"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "history_status",
+      "title": "Employment status and references",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "history.currently_employed",
+          "prompt": "Are you currently employed?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "history.currently_employed=yes"
+            },
+            {
+              "label": "No",
+              "value": "history.currently_employed=no"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "history.contact_current_employer",
+          "prompt": "May prospective employers contact your current employer?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "history.contact_current_employer=yes"
+            },
+            {
+              "label": "No",
+              "value": "history.contact_current_employer=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "history.contact_previous_employers",
+          "prompt": "May employers contact previous employers or supervisors?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "history.contact_previous_employers=yes"
+            },
+            {
+              "label": "No",
+              "value": "history.contact_previous_employers=no"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "history.references",
+          "prompt": "What references may be shared, with their permission?",
+          "options": [
+            {
+              "label": "Available upon request",
+              "value": "history.references=available upon request"
+            },
+            {
+              "label": "None",
+              "value": "history.references=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "history.union",
+          "prompt": "Union membership, requirements, or preferences? (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "history.union=none"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "history_details",
+      "title": "Employment history details",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "history.previously_applied_or_worked",
+          "prompt": "Which employers have you worked for or applied to outside this assistant? Note any that should not be contacted.",
+          "options": [
+            {
+              "label": "None",
+              "value": "history.previously_applied_or_worked=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "history.discharged_or_forced_to_resign",
+          "prompt": "Have you ever been discharged, terminated, or forced to resign? If yes, type the exact answer to use.",
+          "options": [
+            {
+              "label": "No",
+              "value": "history.discharged_or_forced_to_resign=no"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "history.disciplinary_history",
+          "prompt": "Any disciplinary history to disclose if asked?",
+          "options": [
+            {
+              "label": "None",
+              "value": "history.disciplinary_history=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "history.employment_gaps",
+          "prompt": "Any employment gaps, and how should they be explained?",
+          "options": [
+            {
+              "label": "None",
+              "value": "history.employment_gaps=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "history.non_compete",
+          "prompt": "Are you bound by a non-compete, non-solicit, or other restriction?",
+          "options": [
+            {
+              "label": "None",
+              "value": "history.non_compete=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "history.outside_business",
+          "prompt": "Do you run an outside business or hold another job that could conflict?",
+          "options": [
+            {
+              "label": "None",
+              "value": "history.outside_business=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "history.relatives_or_referrals",
+          "prompt": "Relatives or connections at employers, or anyone referring you?",
+          "options": [
+            {
+              "label": "None",
+              "value": "history.relatives_or_referrals=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "history.leadership",
+          "prompt": "Supervisory, management, hiring, or coaching experience?",
+          "options": [
+            {
+              "label": "None",
+              "value": "history.leadership=none"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "education_level",
+      "title": "Education and credentials",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "education.highest_education",
+          "prompt": "What is your highest completed level of education?",
+          "options": [
+            {
+              "label": "High school",
+              "value": "education.highest_education=high school"
+            },
+            {
+              "label": "Some college",
+              "value": "education.highest_education=some college"
+            },
+            {
+              "label": "Associate degree",
+              "value": "education.highest_education=associate degree"
+            },
+            {
+              "label": "Bachelor's degree",
+              "value": "education.highest_education=bachelor's degree"
+            },
+            {
+              "label": "Master's degree",
+              "value": "education.highest_education=master's degree"
+            },
+            {
+              "label": "Doctorate",
+              "value": "education.highest_education=doctorate"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "education.degrees",
+          "prompt": "Which degrees have you completed?",
+          "options": [
+            {
+              "label": "None",
+              "value": "education.degrees=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "education.gpa",
+          "prompt": "Do you want to disclose a GPA? (optional)",
+          "options": [
+            {
+              "label": "Decline",
+              "value": "education.gpa=decline"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "education.licenses_certifications",
+          "prompt": "Which licenses and certifications do you hold, with issuer and expiration?",
+          "options": [
+            {
+              "label": "None",
+              "value": "education.licenses_certifications=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "education.willing_to_obtain_credentials",
+          "prompt": "Which additional credentials are you willing to obtain?",
+          "options": [
+            {
+              "label": "None",
+              "value": "education.willing_to_obtain_credentials=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "education.languages",
+          "prompt": "Which languages do you speak, read, and write, and at what proficiency?",
+          "options": [
+            {
+              "label": "English (native)",
+              "value": "education.languages=English (native)"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "education_skill_years",
+      "title": "Years per skill",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "education.skill_years",
+          "prompt": "For each important skill, how many years can you truthfully state? (one per line as skill: years)"
+        }
+      ]
+    },
+    {
+      "id": "education_claims",
+      "title": "Experience and claims",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "education.total_years_experience",
+          "prompt": "How many total years of professional experience may be stated?",
+          "options": [
+            {
+              "label": "Less than 1 year",
+              "value": "education.total_years_experience=less than 1"
+            },
+            {
+              "label": "1 year",
+              "value": "education.total_years_experience=1"
+            },
+            {
+              "label": "2 years",
+              "value": "education.total_years_experience=2"
+            },
+            {
+              "label": "3 years",
+              "value": "education.total_years_experience=3"
+            },
+            {
+              "label": "5 years",
+              "value": "education.total_years_experience=5"
+            },
+            {
+              "label": "10 or more years",
+              "value": "education.total_years_experience=10+"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "education.never_claim",
+          "prompt": "Which skills, licenses, degrees, or claims must never be made about you?",
+          "options": [
+            {
+              "label": "None",
+              "value": "education.never_claim=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "education.needs_confirmation",
+          "prompt": "Which facts are uncertain and must not be claimed until you confirm them?",
+          "options": [
+            {
+              "label": "None",
+              "value": "education.needs_confirmation=none"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "disclosures_checks",
+      "title": "Background checks",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "disclosures.background_check",
+          "prompt": "Consent to a pre-employment background check?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "disclosures.background_check=yes"
+            },
+            {
+              "label": "No",
+              "value": "disclosures.background_check=no"
+            },
+            {
+              "label": "Decline",
+              "value": "disclosures.background_check=decline"
+            },
+            {
+              "label": "Ask me each time",
+              "value": "disclosures.background_check=ask"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "disclosures.government_background_check",
+          "prompt": "Consent to a government background check?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "disclosures.government_background_check=yes"
+            },
+            {
+              "label": "No",
+              "value": "disclosures.government_background_check=no"
+            },
+            {
+              "label": "Decline",
+              "value": "disclosures.government_background_check=decline"
+            },
+            {
+              "label": "Ask me each time",
+              "value": "disclosures.government_background_check=ask"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "disclosures.credit_check",
+          "prompt": "Consent to an employment credit check?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "disclosures.credit_check=yes"
+            },
+            {
+              "label": "No",
+              "value": "disclosures.credit_check=no"
+            },
+            {
+              "label": "Decline",
+              "value": "disclosures.credit_check=decline"
+            },
+            {
+              "label": "Ask me each time",
+              "value": "disclosures.credit_check=ask"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "disclosures.drug_test",
+          "prompt": "Willing to take a pre-employment drug test?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "disclosures.drug_test=yes"
+            },
+            {
+              "label": "No",
+              "value": "disclosures.drug_test=no"
+            },
+            {
+              "label": "Decline",
+              "value": "disclosures.drug_test=decline"
+            },
+            {
+              "label": "Ask me each time",
+              "value": "disclosures.drug_test=ask"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "disclosures.medical_exam",
+          "prompt": "Willing to take a job-required medical exam?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "disclosures.medical_exam=yes"
+            },
+            {
+              "label": "No",
+              "value": "disclosures.medical_exam=no"
+            },
+            {
+              "label": "Decline",
+              "value": "disclosures.medical_exam=decline"
+            },
+            {
+              "label": "Ask me each time",
+              "value": "disclosures.medical_exam=ask"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "disclosures.driving_record_check",
+          "prompt": "Consent to a driving-record check?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "disclosures.driving_record_check=yes"
+            },
+            {
+              "label": "No",
+              "value": "disclosures.driving_record_check=no"
+            },
+            {
+              "label": "Decline",
+              "value": "disclosures.driving_record_check=decline"
+            },
+            {
+              "label": "Ask me each time",
+              "value": "disclosures.driving_record_check=ask"
+            }
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "id": "disclosures_other",
+      "title": "Convictions and conflicts",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "disclosures.conviction_disclosure",
+          "prompt": "If asked about criminal convictions, what truthful answer should be given?",
+          "options": [
+            {
+              "label": "Ask me each time",
+              "value": "disclosures.conviction_disclosure=ask each time"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "disclosures.conviction_details",
+          "prompt": "Exact wording to accompany that answer?",
+          "options": [
+            {
+              "label": "None",
+              "value": "disclosures.conviction_details=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "disclosures.conflict_of_interest",
+          "prompt": "Any other conflicts of interest an employer should know?",
+          "options": [
+            {
+              "label": "None",
+              "value": "disclosures.conflict_of_interest=none"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "privacy_voluntary",
+      "title": "Voluntary disclosures",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "privacy.eeo",
+          "prompt": "For voluntary demographic questions, decline all or give specific answers?",
+          "options": [
+            {
+              "label": "Decline all",
+              "value": "privacy.eeo=decline"
+            },
+            {
+              "label": "Specific answers (I'll type them)",
+              "value": "privacy.eeo=specific"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "privacy.ai_processing_consent",
+          "prompt": "Consent to employers using AI to evaluate your application?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "privacy.ai_processing_consent=yes"
+            },
+            {
+              "label": "No",
+              "value": "privacy.ai_processing_consent=no"
+            },
+            {
+              "label": "Decline",
+              "value": "privacy.ai_processing_consent=decline"
+            },
+            {
+              "label": "Ask me each time",
+              "value": "privacy.ai_processing_consent=ask"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "privacy.accommodation_requests",
+          "prompt": "Any application or interview accommodations to request?",
+          "options": [
+            {
+              "label": "None",
+              "value": "privacy.accommodation_requests=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "privacy.privacy_notice",
+          "prompt": "Acknowledge standard privacy notices, or pause for each?",
+          "options": [
+            {
+              "label": "Acknowledge standard notices",
+              "value": "privacy.privacy_notice=yes"
+            },
+            {
+              "label": "Pause and ask me",
+              "value": "privacy.privacy_notice=ask"
+            },
+            {
+              "label": "Decline",
+              "value": "privacy.privacy_notice=decline"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "privacy.talent_pool",
+          "prompt": "Should employers keep your application for future jobs?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "privacy.talent_pool=yes"
+            },
+            {
+              "label": "No",
+              "value": "privacy.talent_pool=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "privacy.future_contact",
+          "prompt": "Opt in to contact about future opportunities?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "privacy.future_contact=yes"
+            },
+            {
+              "label": "No",
+              "value": "privacy.future_contact=no"
+            }
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "id": "privacy_contact",
+      "title": "Contact consent and agreements",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "privacy.recruiter_contact_method",
+          "prompt": "How should recruiters contact you?",
+          "options": [
+            {
+              "label": "Email",
+              "value": "privacy.recruiter_contact_method=email"
+            },
+            {
+              "label": "Phone",
+              "value": "privacy.recruiter_contact_method=phone"
+            },
+            {
+              "label": "Email or phone",
+              "value": "privacy.recruiter_contact_method=email or phone"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "privacy.sms",
+          "prompt": "Consent to employer text messages (SMS)?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "privacy.sms=yes"
+            },
+            {
+              "label": "No",
+              "value": "privacy.sms=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "privacy.marketing",
+          "prompt": "Consent to employer marketing messages?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "privacy.marketing=yes"
+            },
+            {
+              "label": "No",
+              "value": "privacy.marketing=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "privacy.signature_and_attestation",
+          "prompt": "How should typed signatures and attestations be handled?",
+          "options": [
+            {
+              "label": "Ask me before signing",
+              "value": "privacy.signature_and_attestation=ask me before signing"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "privacy.arbitration_and_agreements",
+          "prompt": "Stop before arbitration or other binding terms?",
+          "options": [
+            {
+              "label": "Yes, stop and ask me",
+              "value": "privacy.arbitration_and_agreements=stop and ask me"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "privacy.tax_credit_questionnaire",
+          "prompt": "How should voluntary or tax-credit questionnaires be handled?",
+          "options": [
+            {
+              "label": "Decline",
+              "value": "privacy.tax_credit_questionnaire=decline"
+            },
+            {
+              "label": "Ask me each time",
+              "value": "privacy.tax_credit_questionnaire=ask each time"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "privacy.assessments",
+          "prompt": "Proceed when a job requires an assessment, test, or ID verification?",
+          "options": [
+            {
+              "label": "Ask me first",
+              "value": "privacy.assessments=ask me first"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "privacy.sensitive_identifiers",
+          "prompt": "Confirm: always stop and hand over requests for ID numbers, bank details, or birthdates?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "privacy.sensitive_identifiers=yes"
+            },
+            {
+              "label": "No",
+              "value": "privacy.sensitive_identifiers=no"
+            }
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "id": "preferences_targets",
+      "title": "Target roles",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "preferences.target_roles",
+          "prompt": "What job titles or career fields are you targeting?"
+        }
+      ]
+    },
+    {
+      "id": "preferences_documents",
+      "title": "Target companies, exclusions, and application documents",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "preferences.target_companies",
+          "prompt": "Which specific companies should the career-board search monitor?",
+          "options": [
+            {
+              "label": "None",
+              "value": "preferences.target_companies=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "preferences.excluded_companies",
+          "prompt": "Which companies or industries must never be applied to?",
+          "options": [
+            {
+              "label": "None",
+              "value": "preferences.excluded_companies=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "preferences.excluded_job_terms",
+          "prompt": "Which job types or title terms should always be excluded?",
+          "options": [
+            {
+              "label": "None",
+              "value": "preferences.excluded_job_terms=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "preferences.how_heard",
+          "prompt": "When asked how you heard about a job, name the actual source?",
+          "options": [
+            {
+              "label": "Yes, name the source",
+              "value": "preferences.how_heard=name the actual source platform"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "preferences.date_rule",
+          "prompt": "If exact dates are needed but only a month or year is known, how to fill them?",
+          "options": [
+            {
+              "label": "Use the first day of the month",
+              "value": "preferences.date_rule=use the first day of the month"
+            },
+            {
+              "label": "Ask me",
+              "value": "preferences.date_rule=ask me"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "preferences.resume_preferences",
+          "prompt": "Resume length, contact details, tone, and formatting?",
+          "options": [
+            {
+              "label": "One page, standard format",
+              "value": "preferences.resume_preferences=one page, standard format"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "preferences.cover_letter_preferences",
+          "prompt": "Cover letter tone and content?",
+          "options": [
+            {
+              "label": "Short and professional",
+              "value": "preferences.cover_letter_preferences=short and professional"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "preferences_approval",
+      "title": "Application approval",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "preferences.application_mode",
+          "prompt": "Should every application wait for your approval?",
+          "options": [
+            {
+              "label": "Ask before every submission",
+              "value": "preferences.application_mode=review_each"
+            },
+            {
+              "label": "Auto-submit jobs meeting every rule",
+              "value": "preferences.application_mode=auto_apply"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "preferences.daily_application_limit",
+          "prompt": "Maximum applications per day?",
+          "options": [
+            {
+              "label": "5",
+              "value": "preferences.daily_application_limit=5"
+            },
+            {
+              "label": "10",
+              "value": "preferences.daily_application_limit=10"
+            },
+            {
+              "label": "20",
+              "value": "preferences.daily_application_limit=20"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "preferences.review_before_submit",
+          "prompt": "Show each completed application before final submission?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "preferences.review_before_submit=yes"
+            },
+            {
+              "label": "No",
+              "value": "preferences.review_before_submit=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "preferences.notifications",
+          "prompt": "When and how should you be notified about runs, blockers, and leads?",
+          "options": [
+            {
+              "label": "After each run, in chat",
+              "value": "preferences.notifications=after each run, in chat"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "preferences.data_retention",
+          "prompt": "How long should your profile and application files be kept?",
+          "options": [
+            {
+              "label": "Until I ask to delete them",
+              "value": "preferences.data_retention=until I ask to delete them"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "search_category_basics",
+      "title": "Job category {n}: keywords and locations",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "search.categories[{i}].category",
+          "prompt": "Category name"
+        },
+        {
+          "key": "search.categories[{i}].keywords",
+          "prompt": "Search keywords and equivalent job titles"
+        },
+        {
+          "key": "search.categories[{i}].locations",
+          "prompt": "Local search locations"
+        },
+        {
+          "key": "search.categories[{i}].radius_miles",
+          "prompt": "Search radius in miles (blank = use your commute radius)"
+        },
+        {
+          "key": "search.categories[{i}].local_areas",
+          "prompt": "Towns within the radius (blank = use your location answer)"
+        },
+        {
+          "key": "search.categories[{i}].remote.allowed_regions",
+          "prompt": "Remote regions allowed (blank = use your location answer)"
+        }
+      ],
+      "repeat": "search.categories",
+      "role": "template"
+    },
+    {
+      "id": "search_category_rules",
+      "title": "Job category {n}: rules",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "search.categories[{i}].local_enabled",
+          "prompt": "Search local jobs for this category?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "search.categories[{i}].local_enabled=yes"
+            },
+            {
+              "label": "No",
+              "value": "search.categories[{i}].local_enabled=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].onsite_enabled",
+          "prompt": "Include onsite jobs?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "search.categories[{i}].onsite_enabled=yes"
+            },
+            {
+              "label": "No",
+              "value": "search.categories[{i}].onsite_enabled=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].hybrid_enabled",
+          "prompt": "Include hybrid jobs?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "search.categories[{i}].hybrid_enabled=yes"
+            },
+            {
+              "label": "No",
+              "value": "search.categories[{i}].hybrid_enabled=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].remote.enabled",
+          "prompt": "Search remote jobs?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "search.categories[{i}].remote.enabled=yes"
+            },
+            {
+              "label": "No",
+              "value": "search.categories[{i}].remote.enabled=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].below_floor_action",
+          "prompt": "Jobs paying below the floor?",
+          "options": [
+            {
+              "label": "Skip the job",
+              "value": "search.categories[{i}].below_floor_action=skip"
+            },
+            {
+              "label": "Manual review",
+              "value": "search.categories[{i}].below_floor_action=manual_review"
+            },
+            {
+              "label": "Allow",
+              "value": "search.categories[{i}].below_floor_action=allow"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].crossing_floor_action",
+          "prompt": "Pay ranges that cross the floor?",
+          "options": [
+            {
+              "label": "Skip the job",
+              "value": "search.categories[{i}].crossing_floor_action=skip"
+            },
+            {
+              "label": "Manual review",
+              "value": "search.categories[{i}].crossing_floor_action=manual_review"
+            },
+            {
+              "label": "Allow",
+              "value": "search.categories[{i}].crossing_floor_action=allow"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].unlisted_pay_action",
+          "prompt": "Jobs with no listed pay?",
+          "options": [
+            {
+              "label": "Skip the job",
+              "value": "search.categories[{i}].unlisted_pay_action=skip"
+            },
+            {
+              "label": "Manual review",
+              "value": "search.categories[{i}].unlisted_pay_action=manual_review"
+            },
+            {
+              "label": "Allow",
+              "value": "search.categories[{i}].unlisted_pay_action=allow"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].min_auto_apply_score",
+          "prompt": "Auto-apply score threshold (0 to 10)?",
+          "options": [
+            {
+              "label": "6",
+              "value": "search.categories[{i}].min_auto_apply_score=6"
+            },
+            {
+              "label": "7 (default)",
+              "value": "search.categories[{i}].min_auto_apply_score=7"
+            },
+            {
+              "label": "8",
+              "value": "search.categories[{i}].min_auto_apply_score=8"
+            },
+            {
+              "label": "9",
+              "value": "search.categories[{i}].min_auto_apply_score=9"
+            },
+            {
+              "label": "10",
+              "value": "search.categories[{i}].min_auto_apply_score=10"
+            }
+          ],
+          "allowCustom": true
+        }
+      ],
+      "repeat": "search.categories",
+      "role": "part"
+    },
+    {
+      "id": "search_category_flags",
+      "title": "Job category {n}: review flags",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "search.categories[{i}].manual_review_triggers.clearance.action",
+          "prompt": "Jobs requiring security clearance?",
+          "options": [
+            {
+              "label": "Manual review",
+              "value": "search.categories[{i}].manual_review_triggers.clearance.action=manual_review"
+            },
+            {
+              "label": "Skip the job",
+              "value": "search.categories[{i}].manual_review_triggers.clearance.action=skip"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].manual_review_triggers.license.action",
+          "prompt": "Jobs requiring licenses?",
+          "options": [
+            {
+              "label": "Manual review",
+              "value": "search.categories[{i}].manual_review_triggers.license.action=manual_review"
+            },
+            {
+              "label": "Skip the job",
+              "value": "search.categories[{i}].manual_review_triggers.license.action=skip"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].manual_review_triggers.medical.action",
+          "prompt": "Jobs requiring medical exams?",
+          "options": [
+            {
+              "label": "Manual review",
+              "value": "search.categories[{i}].manual_review_triggers.medical.action=manual_review"
+            },
+            {
+              "label": "Skip the job",
+              "value": "search.categories[{i}].manual_review_triggers.medical.action=skip"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].degree_rule.enabled",
+          "prompt": "Flag required degrees you don't hold?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "search.categories[{i}].degree_rule.enabled=yes"
+            },
+            {
+              "label": "No",
+              "value": "search.categories[{i}].degree_rule.enabled=no"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].manual_review_triggers.custom.terms",
+          "prompt": "Other conditions to flag?",
+          "options": [
+            {
+              "label": "None",
+              "value": "search.categories[{i}].manual_review_triggers.custom.terms=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.categories[{i}].experience_rule.years",
+          "prompt": "Years in a missing skill that trigger review?",
+          "options": [
+            {
+              "label": "1 year",
+              "value": "search.categories[{i}].experience_rule.years=1"
+            },
+            {
+              "label": "2 years",
+              "value": "search.categories[{i}].experience_rule.years=2"
+            },
+            {
+              "label": "3 years (default)",
+              "value": "search.categories[{i}].experience_rule.years=3"
+            },
+            {
+              "label": "5 years",
+              "value": "search.categories[{i}].experience_rule.years=5"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.categories[{i}].experience_rule.action",
+          "prompt": "Missing experience: action?",
+          "options": [
+            {
+              "label": "Manual review",
+              "value": "search.categories[{i}].experience_rule.action=manual_review"
+            },
+            {
+              "label": "Skip the job",
+              "value": "search.categories[{i}].experience_rule.action=skip"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "search.categories[{i}].scoring_weights_choice",
+          "prompt": "Scoring weights?",
+          "options": [
+            {
+              "label": "Keep defaults",
+              "value": "search.categories[{i}].scoring_weights_choice=default"
+            },
+            {
+              "label": "Change them (I'll type weights)",
+              "value": "search.categories[{i}].scoring_weights_choice=custom"
+            }
+          ],
+          "allowCustom": true
+        }
+      ],
+      "repeat": "search.categories",
+      "role": "part"
+    },
+    {
+      "id": "search_category_extra",
+      "title": "Job category {n}: optional filters",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "search.categories[{i}].category_keywords",
+          "prompt": "Extra equivalent title terms for matching (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "search.categories[{i}].category_keywords=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.categories[{i}].exclude_keywords",
+          "prompt": "Title words that exclude a job (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "search.categories[{i}].exclude_keywords=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.categories[{i}].excluded_companies",
+          "prompt": "Companies to skip for this category (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "search.categories[{i}].excluded_companies=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.categories[{i}].dealbreakers",
+          "prompt": "Dealbreaker phrases that skip a job (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "search.categories[{i}].dealbreakers=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.categories[{i}].pay_floor.annual",
+          "prompt": "Different annual pay floor for this category? (optional)",
+          "options": [
+            {
+              "label": "Same as my overall floor",
+              "value": "search.categories[{i}].pay_floor.annual=same"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.categories[{i}].pay_floor.hourly",
+          "prompt": "Different hourly pay floor for this category? (optional)",
+          "options": [
+            {
+              "label": "Same as my overall floor",
+              "value": "search.categories[{i}].pay_floor.hourly=same"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.categories[{i}].employment_types",
+          "prompt": "Employment types for this category (optional)",
+          "options": [
+            {
+              "label": "Full-time",
+              "value": "search.categories[{i}].employment_types=full-time"
+            },
+            {
+              "label": "Part-time",
+              "value": "search.categories[{i}].employment_types=part-time"
+            },
+            {
+              "label": "Contract",
+              "value": "search.categories[{i}].employment_types=contract"
+            },
+            {
+              "label": "Temporary",
+              "value": "search.categories[{i}].employment_types=temporary"
+            },
+            {
+              "label": "Internship",
+              "value": "search.categories[{i}].employment_types=internship"
+            },
+            {
+              "label": "Freelance",
+              "value": "search.categories[{i}].employment_types=freelance"
+            }
+          ],
+          "allowCustom": true,
+          "multiSelect": true
+        },
+        {
+          "key": "search.categories[{i}].platforms",
+          "prompt": "Platforms for this category (optional)",
+          "options": [
+            {
+              "label": "Indeed",
+              "value": "search.categories[{i}].platforms=indeed"
+            },
+            {
+              "label": "LinkedIn",
+              "value": "search.categories[{i}].platforms=linkedin"
+            },
+            {
+              "label": "Glassdoor",
+              "value": "search.categories[{i}].platforms=glassdoor"
+            },
+            {
+              "label": "Company career boards",
+              "value": "search.categories[{i}].platforms=ats"
+            },
+            {
+              "label": "Email job alerts",
+              "value": "search.categories[{i}].platforms=email_alerts"
+            }
+          ],
+          "allowCustom": true,
+          "multiSelect": true
+        }
+      ],
+      "repeat": "search.categories",
+      "role": "part",
+      "optional": true
+    },
+    {
+      "id": "search_category_more",
+      "title": "Add another job category?",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "search.categories.add_another",
+          "prompt": "Add another job category?",
+          "options": [
+            {
+              "label": "Yes, add another",
+              "value": "search.categories.add_another=yes"
+            },
+            {
+              "label": "No, that's all",
+              "value": "search.categories.add_another=no"
+            }
+          ],
+          "allowCustom": false
+        }
+      ],
+      "repeat": "search.categories",
+      "role": "more",
+      "control": true
+    },
+    {
+      "id": "search_boards",
+      "title": "Company career boards",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "search.boards.greenhouse",
+          "prompt": "Greenhouse boards to monitor (optional; type names separated by commas)",
+          "options": [
+            {
+              "label": "None",
+              "value": "search.boards.greenhouse=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.boards.lever",
+          "prompt": "Lever boards (optional; type names separated by commas)",
+          "options": [
+            {
+              "label": "None",
+              "value": "search.boards.lever=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.boards.ashby",
+          "prompt": "Ashby boards (optional; type names separated by commas)",
+          "options": [
+            {
+              "label": "None",
+              "value": "search.boards.ashby=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.boards.smartrecruiters",
+          "prompt": "SmartRecruiters boards (optional; type names separated by commas)",
+          "options": [
+            {
+              "label": "None",
+              "value": "search.boards.smartrecruiters=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.boards.workday",
+          "prompt": "Workday boards, each as host, tenant, site (optional)",
+          "options": [
+            {
+              "label": "None",
+              "value": "search.boards.workday=none"
+            }
+          ],
+          "allowCustom": true
+        },
+        {
+          "key": "search.boards_reviewed",
+          "prompt": "Have you decided which company boards to monitor?",
+          "options": [
+            {
+              "label": "Yes, use the boards I listed",
+              "value": "search.boards_reviewed=yes"
+            },
+            {
+              "label": "No company boards for now",
+              "value": "search.boards_reviewed=none"
+            }
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "id": "accounts_platforms",
+      "title": "Platforms and alerts",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "preferences.platforms",
+          "prompt": "Which job platforms should be enabled?",
+          "options": [
+            {
+              "label": "Indeed",
+              "value": "preferences.platforms=indeed"
+            },
+            {
+              "label": "LinkedIn",
+              "value": "preferences.platforms=linkedin"
+            },
+            {
+              "label": "Glassdoor",
+              "value": "preferences.platforms=glassdoor"
+            },
+            {
+              "label": "Company career boards",
+              "value": "preferences.platforms=ats"
+            },
+            {
+              "label": "Email job alerts",
+              "value": "preferences.platforms=email_alerts"
+            }
+          ],
+          "allowCustom": false,
+          "multiSelect": true
+        },
+        {
+          "key": "preferences.alert_source",
+          "prompt": "Where should job alerts arrive?",
+          "options": [
+            {
+              "label": "Assistant's own inbox (default)",
+              "value": "preferences.alert_source=bot_inbox"
+            },
+            {
+              "label": "A connected Gmail",
+              "value": "preferences.alert_source=gmail"
+            },
+            {
+              "label": "No email alerts",
+              "value": "preferences.alert_source=none"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "preferences.application_email_same_as_alerts",
+          "prompt": "Will alerts arrive in the email used for applications?",
+          "options": [
+            {
+              "label": "Yes",
+              "value": "preferences.application_email_same_as_alerts=yes"
+            },
+            {
+              "label": "No",
+              "value": "preferences.application_email_same_as_alerts=no"
+            }
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "id": "accounts_alert_email",
+      "title": "Alert email",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "preferences.alert_email",
+          "prompt": "Which address receives the alerts (the assistant's +jobs address, or your Gmail)? If not using alerts, give your application email."
+        }
+      ]
+    },
+    {
+      "id": "accounts_employer",
+      "title": "Employer accounts and schedule",
+      "kind": "card",
+      "questions": [
+        {
+          "key": "preferences.account_creation",
+          "prompt": "May employer-site accounts be created with vault-generated passwords?",
+          "options": [
+            {
+              "label": "Yes, allowed",
+              "value": "preferences.account_creation=allowed"
+            },
+            {
+              "label": "Ask me each time",
+              "value": "preferences.account_creation=ask"
+            },
+            {
+              "label": "No, I'll create them",
+              "value": "preferences.account_creation=user"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "accounts.routines_decision",
+          "prompt": "Scheduled runs or manual runs only?",
+          "options": [
+            {
+              "label": "Run on a schedule",
+              "value": "accounts.routines_decision=scheduled"
+            },
+            {
+              "label": "Manual runs only",
+              "value": "accounts.routines_decision=manual runs only"
+            }
+          ],
+          "allowCustom": false
+        },
+        {
+          "key": "preferences.schedule",
+          "prompt": "Weekday scan time, and should new alert emails start processing?",
+          "options": [
+            {
+              "label": "Weekdays 9 AM, alerts on arrival",
+              "value": "preferences.schedule=weekdays 9 AM, process new alert emails"
+            },
+            {
+              "label": "Manual runs only",
+              "value": "preferences.schedule=manual runs only"
+            }
+          ],
+          "allowCustom": true
+        }
+      ]
+    },
+    {
+      "id": "accounts_employer_email",
+      "title": "Employer-account email",
+      "kind": "chat",
+      "questions": [
+        {
+          "key": "preferences.employer_account_email",
+          "prompt": "Which email should be used for employer-site accounts?"
+        }
+      ]
+    }
+  ],
+  "chat_only_fields": [
+    "compensation.desired_annual",
+    "compensation.desired_hourly",
+    "compensation.floor_annual",
+    "compensation.floor_hourly",
+    "education.skill_years",
+    "eligibility.authorized_countries",
+    "eligibility.citizenship",
+    "eligibility.export_control_status",
+    "eligibility.work_authorization_details",
+    "identity.address_line1",
+    "identity.address_line2",
+    "identity.city",
+    "identity.country",
+    "identity.email",
+    "identity.legal_first_name",
+    "identity.legal_last_name",
+    "identity.phone",
+    "identity.postal_code",
+    "identity.preferred_name",
+    "identity.state",
+    "location.home_base",
+    "location.local_areas",
+    "location.remote_regions",
+    "preferences.alert_email",
+    "preferences.employer_account_email",
+    "preferences.target_roles",
+    "resume.certifications[{i}].expiration",
+    "resume.certifications[{i}].issue_date",
+    "resume.certifications[{i}].issuer",
+    "resume.certifications[{i}].name",
+    "resume.certifications[{i}].status",
+    "resume.contact.email",
+    "resume.contact.location",
+    "resume.contact.name",
+    "resume.contact.phone",
+    "resume.jobs[{i}].achievements",
+    "resume.jobs[{i}].employer",
+    "resume.jobs[{i}].employment_type",
+    "resume.jobs[{i}].end_date",
+    "resume.jobs[{i}].location",
+    "resume.jobs[{i}].may_contact",
+    "resume.jobs[{i}].reason_for_leaving",
+    "resume.jobs[{i}].responsibilities",
+    "resume.jobs[{i}].start_date",
+    "resume.jobs[{i}].title",
+    "resume.pasted_text",
+    "resume.schools[{i}].credential",
+    "resume.schools[{i}].dates",
+    "resume.schools[{i}].field_of_study",
+    "resume.schools[{i}].institution",
+    "resume.schools[{i}].location",
+    "resume.schools[{i}].status",
+    "resume.skills[{i}].group",
+    "resume.skills[{i}].skills",
+    "resume.summary",
+    "search.categories[{i}].category",
+    "search.categories[{i}].keywords",
+    "search.categories[{i}].local_areas",
+    "search.categories[{i}].locations",
+    "search.categories[{i}].radius_miles",
+    "search.categories[{i}].remote.allowed_regions"
+  ]
+}
