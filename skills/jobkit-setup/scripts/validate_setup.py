@@ -166,9 +166,12 @@ def problems(root, check_confirmation=True):
             err.append(f"unknown platform {p}; use indeed, linkedin, glassdoor, ats, or email_alerts")
     accounts = onb.get("accounts") or {}
     required_accounts = [p for p in ("indeed","linkedin","glassdoor") if p in platforms]
+    alert_src = str(pref.get("alert_source") or "bot_inbox").lower()
     if "email_alerts" in platforms:
-        required_accounts.append("gmail")
-    for name in ("indeed","linkedin","glassdoor","gmail"):
+        if alert_src not in ("bot_inbox","gmail"):
+            err.append("preferences.alert_source must be bot_inbox or gmail")
+        required_accounts.append("gmail" if alert_src=="gmail" else "bot_inbox")
+    for name in ("indeed","linkedin","glassdoor","gmail","bot_inbox"):
         ac = accounts.get(name) or {}
         st = ac.get("status")
         if name in required_accounts:
@@ -177,9 +180,13 @@ def problems(root, check_confirmation=True):
         elif st not in ("connected","disabled"):
             err.append(f"onboarding.json: record {name} as connected or disabled")
     if "email_alerts" in platforms:
-        g = (accounts.get("gmail") or {}).get("verified_account")
-        if g and str(g).lower() != str(pref.get("alert_email") or "").lower():
-            err.append("connected Gmail account does not match preferences.alert_email")
+        src_name = "gmail" if alert_src=="gmail" else "bot_inbox"
+        g = (accounts.get(src_name) or {}).get("verified_account")
+        if g:
+            ae = str(pref.get("alert_email") or "").lower()
+            base = lambda a: (a.split("@")[0].split("+")[0]+"@"+a.split("@")[-1]) if "@" in a else a
+            if base(str(g).lower()) != base(ae):
+                err.append(f"{src_name} address does not match preferences.alert_email")
         if onb.get("email_alerts_created") is not True:
             err.append("onboarding.json: email_alerts_created must be true")
     if not onb.get("routines_decision"):

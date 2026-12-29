@@ -15,6 +15,10 @@
     "glassdoor": {
       "status": null,
       "verified_account": null
+    },
+    "bot_inbox": {
+      "status": null,
+      "verified_account": null
     }
   },
   "email_alerts_created": null,

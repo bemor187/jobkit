@@ -659,10 +659,15 @@
     "type": "yesno",
     "question": "Will job-alert emails arrive in the same email account used for applications?"
   },
+  "preferences.alert_source": {
+    "required": true,
+    "type": "text",
+    "question": "Should job alerts go to the bot's own email inbox (bot_inbox, default, no connector) or a connected Gmail (gmail)?"
+  },
   "preferences.alert_email": {
     "required": true,
     "type": "text",
-    "question": "Which email account will receive job alerts and connect to this bot?"
+    "question": "Which address receives job alerts: the bot's own +jobs address (default) or the user's connected Gmail?"
   },
   "preferences.platforms": {
     "required": true,

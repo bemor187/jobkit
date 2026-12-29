@@ -17,7 +17,7 @@ The user may choose another root. Rerunning the same command updates the tools a
 Requires Python 3.9 or later and git. All scripts use only the Python standard library. `pdftotext` is useful for checking generated PDFs.
 
 ## 2. Collect all information
-Work through `references/setup_checklist.md`, one group at a time. Explain which items are required. Accept an uploaded resume as a starting point, but confirm each fact with the user.
+Work through `references/setup_checklist.md`, one group at a time. Explain which items are required. The user can answer in chat, fill in-chat forms (RequestUserForm, one per group of short fields), or email documents such as a resume to the bot's own `+profile` address (read with SearchEmailThreads, ReadEmailThread and ReadEmailAttachment). Accept an uploaded or emailed resume as a starting point, but confirm each fact with the user.
 - Fill `<root>/master_resume.md`. Replace all `{{TODO}}` markers. Use "None" for sections that do not apply.
 - Fill `<root>/standard_answers.json`. Read `references/field_guide.md` for formats.
 - For each job category, create `<root>/job_configs/<category>.json`. Fill the initial `general.json` or add other categories.
@@ -28,9 +28,9 @@ Sensitive answers stay in the user's private workspace. Do not copy them into sh
 
 ## 3. Connect accounts
 Use the user's own accounts. Ask the user to sign in through the bot's sign-in flow; hand verification codes and CAPTCHAs to the user.
-1. Connect the Gmail account that will receive job alerts and verify its address.
+1. Choose where job alerts arrive (`preferences.alert_source`): `bot_inbox` (default) turns on the bot's own email address with OfferEmailAddress and has the user auto-forward Indeed/LinkedIn alerts to its `+jobs` tag; record it under `accounts.bot_inbox`. `gmail` connects the user's Gmail as a connector and records it under `accounts.gmail`. Mark the unused one `disabled`.
 2. Have the user sign in to Indeed and LinkedIn, plus Glassdoor or other platforms they enabled.
-3. Set up Indeed alerts using **jobkit-email-alerts**.
+3. Set up Indeed and LinkedIn alerts and the forward using **jobkit-email-alerts**.
 4. Confirm whether the user allows creating employer-specific accounts later with vault-generated passwords.
 5. Record only connection status and the verified account identifier in `<root>/onboarding.json`.
 

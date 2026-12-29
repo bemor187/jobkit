@@ -11,6 +11,8 @@
 - `education.never_claim`: a list of terms that must never be claimed. `education.needs_confirmation`: uncertain terms that also must not be claimed.
 - `privacy.eeo`: `"decline"`, or an object with separate answers for gender, race, ethnicity, veteran status, disability, sexual orientation, transgender status, and pronouns.
 - `preferences.application_mode`: `"review_each"` (ask before every submission) or `"auto_apply"` (standing authorization for jobs meeting every rule).
+- `preferences.alert_source` is `bot_inbox` (alerts forwarded to the bot's own address, tagged `+jobs`) or `gmail` (a connected Gmail). Record the matching account in `onboarding.json` under `accounts.bot_inbox` or `accounts.gmail`; the other may be `disabled`.
+- Users may also email setup documents (resume, certificates) to the bot's `+profile` address; confirm every fact taken from them.
 - If the user does not use email alerts, put their application email in `preferences.alert_email` and record that alerts are disabled.
 - `additional_answers`: reusable answers to later screening questions, stored as objects with `question`, `answer`, and `reusable: true`.
 

@@ -150,6 +150,7 @@
     "review_before_submit": null,
     "account_creation": null,
     "application_email_same_as_alerts": null,
+    "alert_source": null,
     "alert_email": null,
     "platforms": null,
     "notifications": null,

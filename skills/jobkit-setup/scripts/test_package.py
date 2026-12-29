@@ -58,7 +58,7 @@ def populate(root):
      accept_remote="yes",remote_regions=["United States"],accept_hybrid="yes",accept_onsite="yes")
     ans["education"].update(never_claim=["RestrictedCredential"],needs_confirmation=["UnconfirmedSkill"],
      skill_years={"inventory":4,"purchasing":3},highest_education="none")
-    ans["preferences"].update(platforms=["indeed","linkedin","ats","email_alerts"],alert_email="alex@example.com",
+    ans["preferences"].update(platforms=["indeed","linkedin","ats","email_alerts"],alert_source="bot_inbox",alert_email="alex+jobs@example.com",
      target_roles=["Inventory Coordinator"],application_mode="review_each",daily_application_limit=5)
     save("standard_answers.json",ans)
 

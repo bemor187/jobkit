@@ -224,7 +224,8 @@ Stored under `preferences` in `standard_answers.json`.
 | `preferences.review_before_submit` | Should the bot show you each completed application before final submission? | Required |
 | `preferences.account_creation` | May the bot create employer-site accounts using your vault-generated passwords, or must you create them? | Required |
 | `preferences.application_email_same_as_alerts` | Will job-alert emails arrive in the same email account used for applications? | Required |
-| `preferences.alert_email` | Which email account will receive job alerts and connect to this bot? | Required |
+| `preferences.alert_source` | Should job alerts go to the bot's own email inbox (`bot_inbox`, default, no connector needed) or a connected Gmail (`gmail`)? | Required |
+| `preferences.alert_email` | Which address receives the alerts (the bot's `+jobs` address, or the Gmail address)? | Required |
 | `preferences.platforms` | Which job platforms should be enabled? | Required |
 | `preferences.notifications` | When and how should the bot notify you about runs, blockers, and review leads? | Required |
 | `preferences.schedule` | What time should the weekday scan run, and should new alert emails trigger processing? | Required |
@@ -249,7 +250,7 @@ Create one file per job category in `<root>/job_configs/`, starting from `job_co
 
 | # | Account or step | Flag |
 |---|---|---|
-| A1 | Connect the user's own Gmail account to this bot and verify the connected address matches `preferences.alert_email`. | Required if email alerts are enabled |
+| A1 | If `alert_source` is `bot_inbox`: turn on the bot's email address, record it under `accounts.bot_inbox`, and set up the user's auto-forward of Indeed/LinkedIn alerts to its `+jobs` tag. If `gmail`: connect the user's Gmail and verify it matches `preferences.alert_email`. | Required if email alerts are enabled |
 | A2 | User signs in to Indeed in the bot's browser. Verify the signed-in account. | Required if Indeed is enabled |
 | A3 | User signs in to LinkedIn in the bot's browser. Verify the signed-in account. | Required if LinkedIn is enabled |
 | A4 | User signs in to Glassdoor or any other chosen job board. | Required if that platform is enabled |
