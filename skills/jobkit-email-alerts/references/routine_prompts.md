@@ -3,12 +3,12 @@
 Create these routines only after setup is complete and the user approves. Replace `<root>` with the user's workspace path and use the user's time zone.
 
 ## (a) New job-alert email
-Suggested trigger: a new email arrives in the connected Gmail account from Indeed or LinkedIn and is a job alert. If the routine system supports only a sender filter, ignore messages that are not job alerts. If email triggers are unavailable, use a scheduled check of the mailbox instead.
+Suggested trigger: option A (default), an email trigger on the bot's own inbox for mail sent to its `+jobs` tag; option B, a new email in the connected Gmail account from Indeed or LinkedIn that is a job alert. If the routine system supports only a sender filter, ignore messages that are not job alerts. If email triggers are unavailable, use a scheduled check of the mailbox instead.
 
 ```text
 Process new Indeed and LinkedIn job-alert emails for the user of this bot.
 Use workspace <root>. If setup is incomplete, stop and tell the user which setup items remain.
-Follow the jobkit-email-alerts skill. Read the triggering alert and any other unprocessed job-alert emails from the connected mailbox. Do not read unrelated email.
+Follow the jobkit-email-alerts skill. Read the triggering alert and any other unprocessed job-alert emails from the bot's +jobs inbox (option A) or the connected mailbox (option B). Do not read unrelated email.
 Save the full messages, run <root>/tools/parse_alerts.py, and deduplicate against the application log.
 Score the new jobs with jobkit-score-decide, log the decisions, and then mark those emails processed.
 Prepare a tailored resume and cover letter for each qualifying job.

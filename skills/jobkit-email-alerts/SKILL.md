@@ -12,16 +12,27 @@ Create runs in `<root>/runs/YYYY-MM-DD_HHMM/`. The user's facts and preferences 
 
 Indeed commonly blocks guest scraping from cloud computers. Job-alert emails provide a read-only way to discover new Indeed jobs without repeatedly querying Indeed.
 
+## Choose where alerts arrive
+Two options; the bot's own inbox is the default because it needs no mail connector.
+
+**A. The bot's own email inbox (default).** Every Grok Bot can have its own address, which the owner turns on once (call OfferEmailAddress; ListEmailInboxes shows the address once it's on). Mail sent to `name+tag@` lands in the same inbox and a routine can wake only for one tag, so use:
+- `<bot-address with +jobs>` for job alerts (for example `name+jobs@domain`).
+- `<bot-address with +profile>` for anything the user forwards for setup: resume, transcripts, certificates, old applications.
+Indeed and LinkedIn send alerts to the email on the user's account, so have the user add an auto-forward in their own mail: in Gmail, Settings > Forwarding and POP/IMAP > Add a forwarding address (the `+jobs` address). Gmail emails a confirmation code to that address; read it from the bot inbox with SearchEmailThreads/ReadEmailThread and give the code to the user to paste (never type it into their Gmail yourself). Then they create a filter `from:(indeed.com OR indeedemail.com OR linkedin.com) subject:(job OR jobs OR alert)` > Forward to the `+jobs` address. If they'd rather not auto-forward, they can forward alerts by hand whenever they like.
+
+**B. A connected Gmail.** Connect the user's Gmail through the mail connector and read alerts there directly. Verify the connected mailbox is the one in `preferences.alert_email`.
+
+Record the choice and address in `preferences.alert_email` and `onboarding.json`.
+
 ## Set up alerts
-1. Connect the user's own Gmail through the bot's mail connector. Verify that the connected mailbox is the one in `preferences.alert_email`. Do not assume it is the same as the application contact email.
-2. For every active category, have the user search Indeed with each combination of keyword and local location, setting the configured radius. For remote work, create separate remote alerts for the allowed regions.
-3. On Indeed, turn on **Create alert** or **Get email updates for this search**, choose **daily** email delivery, and confirm the delivery address. LinkedIn alerts can be created similarly with **Set alert** and email notifications.
-4. Record the created alerts in `<root>/inbox/alerts.json` as a list containing platform, category, keyword, location, and frequency. If there are many combinations, show the user the count and let them choose which to combine.
-5. Check spam and promotions folders for the first alert. Ask before creating mailbox filters or forwarding rules.
-6. With the user's approval, create the routines in `references/routine_prompts.md`.
+1. For every active category, have the user search Indeed with each combination of keyword and local location, setting the configured radius. For remote work, create separate remote alerts for the allowed regions.
+2. On Indeed, turn on **Create alert** or **Get email updates for this search**, choose **daily** email delivery. LinkedIn alerts work the same with **Set alert** and email notifications.
+3. Record the created alerts in `<root>/inbox/alerts.json` as a list containing platform, category, keyword, location, and frequency. If there are many combinations, show the user the count and let them choose which to combine.
+4. Confirm the first alert arrives (check spam/promotions in option B; check the bot inbox in option A).
+5. With the user's approval, create the routines in `references/routine_prompts.md`. For option A the alert routine is an email trigger on the bot's own inbox for the `+jobs` tag.
 
 ## Process alerts
-1. Search the connected mailbox for recent alerts, for example:
+1. Option A: list recent threads in the bot's own inbox sent to the `+jobs` address (SearchEmailThreads, then ReadEmailThread for each). Option B: search the connected mailbox, for example:
    ```text
    newer_than:2d (from:indeed.com OR from:indeedemail.com OR from:linkedin.com)
    ```
