@@ -1,0 +1,17 @@
+{
+  "_note": "Add the user's chosen public company boards to live. Workday entries are [host, tenant, site].",
+  "live": {
+    "greenhouse": [],
+    "lever": [],
+    "ashby": [],
+    "smartrecruiters": [],
+    "workday": []
+  },
+  "candidates": {
+    "greenhouse": [],
+    "lever": [],
+    "ashby": [],
+    "smartrecruiters": [],
+    "workday": []
+  }
+}

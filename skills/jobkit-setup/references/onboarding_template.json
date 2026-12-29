@@ -1,0 +1,26 @@
+{
+  "accounts": {
+    "indeed": {
+      "status": null,
+      "verified_account": null
+    },
+    "linkedin": {
+      "status": null,
+      "verified_account": null
+    },
+    "gmail": {
+      "status": null,
+      "verified_account": null
+    },
+    "glassdoor": {
+      "status": null,
+      "verified_account": null
+    }
+  },
+  "email_alerts_created": null,
+  "routines_decision": null,
+  "boards_reviewed": null,
+  "profile_confirmed": false,
+  "confirmed_at": null,
+  "master_sha256": null
+}

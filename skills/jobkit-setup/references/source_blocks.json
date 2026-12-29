@@ -1,0 +1,20 @@
+{
+  "indeed": {
+    "streak": 0,
+    "skip_until": null,
+    "noted": false,
+    "last_403": null
+  },
+  "glassdoor": {
+    "streak": 0,
+    "skip_until": null,
+    "noted": false,
+    "last_403": null
+  },
+  "linkedin": {
+    "streak": 0,
+    "skip_until": null,
+    "noted": false,
+    "last_403": null
+  }
+}

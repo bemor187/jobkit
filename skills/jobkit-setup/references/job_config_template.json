@@ -1,0 +1,94 @@
+{
+  "category": "general",
+  "active": true,
+  "keywords": [],
+  "category_keywords": [],
+  "exclude_keywords": [],
+  "excluded_companies": [],
+  "locations": [],
+  "radius_miles": null,
+  "local_enabled": null,
+  "local_areas": [],
+  "onsite_enabled": null,
+  "hybrid_enabled": null,
+  "remote": {
+    "enabled": null,
+    "allowed_regions": [],
+    "accept_exact_locations": []
+  },
+  "pay_floor": {
+    "annual": null,
+    "hourly": null,
+    "currency": null
+  },
+  "hours_per_year": null,
+  "below_floor_action": "skip",
+  "crossing_floor_action": "manual_review",
+  "unlisted_pay_action": "allow",
+  "min_auto_apply_score": 7,
+  "manual_review_triggers": {
+    "clearance": {
+      "enabled": true,
+      "action": "manual_review",
+      "terms": [
+        "security clearance",
+        "active clearance",
+        "secret clearance",
+        "top secret",
+        "ts/sci",
+        "government clearance"
+      ]
+    },
+    "license": {
+      "enabled": true,
+      "action": "manual_review",
+      "terms": []
+    },
+    "medical": {
+      "enabled": true,
+      "action": "manual_review",
+      "terms": [
+        "medical certificate",
+        "medical certification",
+        "fitness for duty exam"
+      ]
+    },
+    "degree": {
+      "enabled": true,
+      "action": "manual_review",
+      "terms": []
+    },
+    "custom": {
+      "enabled": false,
+      "action": "manual_review",
+      "terms": []
+    }
+  },
+  "degree_rule": {
+    "enabled": null,
+    "action": "manual_review"
+  },
+  "experience_rule": {
+    "years": 3,
+    "action": "manual_review",
+    "skills_lacking": []
+  },
+  "dealbreakers": [],
+  "employment_types": [],
+  "platforms": [],
+  "linkedin_window": "r86400",
+  "scoring_weights": {
+    "skill_match": 0.35,
+    "pay": 0.2,
+    "location": 0.2,
+    "entry_accessibility": 0.15,
+    "skill_stacking": 0.1
+  },
+  "scoring_guide": {
+    "skill_match": "10 = all core requirements verified; 7 = most core requirements verified; 4 or less = major mismatch.",
+    "pay": "10 = at or above desired pay; 7 = at or above floor; below floor fails the hard rule; 5 = unlisted.",
+    "location": "10 = preferred remote or local arrangement; 7 = acceptable location; 1 = outside accepted areas.",
+    "entry_accessibility": "10 = meets all mandatory requirements; 5 = some preferred requirements missing; 2 = mandatory requirements uncertain.",
+    "skill_stacking": "Higher when the role uses several of the user's verified strengths together."
+  }
+}

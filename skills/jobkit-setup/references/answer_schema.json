@@ -1,0 +1,687 @@
+{
+  "identity.legal_first_name": {
+    "required": true,
+    "type": "text",
+    "question": "What is your legal first name?"
+  },
+  "identity.legal_middle_name": {
+    "required": true,
+    "type": "text",
+    "question": "What is your legal middle name, or should it be recorded as none?"
+  },
+  "identity.legal_last_name": {
+    "required": true,
+    "type": "text",
+    "question": "What is your legal last name?"
+  },
+  "identity.suffix": {
+    "required": false,
+    "type": "text",
+    "question": "Do you use a name suffix?"
+  },
+  "identity.preferred_name": {
+    "required": true,
+    "type": "text",
+    "question": "What preferred name should appear on resumes and forms?"
+  },
+  "identity.previous_names": {
+    "required": false,
+    "type": "list",
+    "question": "Are there previous or alternate names an employer form might ask for?"
+  },
+  "identity.email": {
+    "required": true,
+    "type": "text",
+    "question": "Which email should employers use to contact you?"
+  },
+  "identity.phone": {
+    "required": true,
+    "type": "text",
+    "question": "What phone number should go on applications, including country code?"
+  },
+  "identity.phone_type": {
+    "required": true,
+    "type": "text",
+    "question": "Is that phone mobile, home, or work?"
+  },
+  "identity.address_line1": {
+    "required": true,
+    "type": "text",
+    "question": "What is your street address?"
+  },
+  "identity.address_line2": {
+    "required": true,
+    "type": "text",
+    "question": "Do you have an apartment, unit, or other second address line?"
+  },
+  "identity.city": {
+    "required": true,
+    "type": "text",
+    "question": "What city do you live in?"
+  },
+  "identity.state": {
+    "required": true,
+    "type": "text",
+    "question": "What state, province, or region do you live in?"
+  },
+  "identity.postal_code": {
+    "required": true,
+    "type": "text",
+    "question": "What is your postal or ZIP code?"
+  },
+  "identity.country": {
+    "required": true,
+    "type": "text",
+    "question": "What country do you live in?"
+  },
+  "identity.timezone": {
+    "required": true,
+    "type": "text",
+    "question": "What is your IANA time zone (for scheduling and reports)?"
+  },
+  "identity.previous_addresses": {
+    "required": false,
+    "type": "list",
+    "question": "Are there previous addresses you want to provide if a form asks?"
+  },
+  "identity.links": {
+    "required": true,
+    "type": "dict",
+    "question": "Which public links may be shared: LinkedIn, GitHub, portfolio, showreel, personal website? Give an empty object if none."
+  },
+  "identity.near_major_airport": {
+    "required": false,
+    "type": "text",
+    "question": "Do you live near a major airport, and which one?"
+  },
+  "eligibility.minimum_age_eligible": {
+    "required": true,
+    "type": "yesno",
+    "question": "Are you at least 18, or otherwise old enough for the jobs sought? Do not provide a birthdate."
+  },
+  "eligibility.citizenship": {
+    "required": true,
+    "type": "text",
+    "question": "What is your citizenship or nationality for employment forms?"
+  },
+  "eligibility.authorized_countries": {
+    "required": true,
+    "type": "list",
+    "question": "In which countries are you legally authorized to work?"
+  },
+  "eligibility.work_authorization_details": {
+    "required": true,
+    "type": "text",
+    "question": "What type of work authorization do you have, and does it restrict employers or expire? Do not provide document numbers."
+  },
+  "eligibility.requires_sponsorship_now": {
+    "required": true,
+    "type": "yesno",
+    "question": "Do you need employer sponsorship now?"
+  },
+  "eligibility.requires_sponsorship_future": {
+    "required": true,
+    "type": "yesno",
+    "question": "Will you need sponsorship in the future?"
+  },
+  "eligibility.export_control_status": {
+    "required": true,
+    "type": "text",
+    "question": "What is your status for export-control questions, such as being a U.S. person under ITAR/EAR?"
+  },
+  "eligibility.e_verify_consent": {
+    "required": true,
+    "type": "yesno",
+    "question": "May you authorize employment eligibility verification such as E-Verify?"
+  },
+  "eligibility.clearance": {
+    "required": true,
+    "type": "text",
+    "question": "What security clearance do you currently hold, if any?"
+  },
+  "eligibility.willing_to_obtain_clearance": {
+    "required": true,
+    "type": "yesno",
+    "question": "Are you willing to undergo a clearance or government security investigation?"
+  },
+  "eligibility.government_employment": {
+    "required": true,
+    "type": "text",
+    "question": "Have you worked for a government, held public office, or served in the military?"
+  },
+  "compensation.currency": {
+    "required": true,
+    "type": "text",
+    "question": "Which currency should be used for pay?"
+  },
+  "compensation.desired_annual": {
+    "required": true,
+    "type": "number",
+    "question": "What annual pay do you want entered on applications?"
+  },
+  "compensation.desired_hourly": {
+    "required": true,
+    "type": "number",
+    "question": "What hourly pay do you want entered for hourly or contract work?"
+  },
+  "compensation.floor_annual": {
+    "required": true,
+    "type": "number",
+    "question": "What is your absolute minimum annual pay?"
+  },
+  "compensation.floor_hourly": {
+    "required": true,
+    "type": "number",
+    "question": "What is your absolute minimum hourly pay?"
+  },
+  "compensation.hours_per_year": {
+    "required": true,
+    "type": "number",
+    "question": "How many paid hours per year should convert hourly pay to annual pay?"
+  },
+  "compensation.form_pay_rule": {
+    "required": true,
+    "type": "text",
+    "question": "On forms, should the bot enter your desired pay, or another stated rule?"
+  },
+  "compensation.current_pay_disclosure": {
+    "required": true,
+    "type": "text",
+    "question": "If asked for current or previous pay, what should the bot answer, or should it decline?"
+  },
+  "compensation.acceptable_pay_types": {
+    "required": true,
+    "type": "list",
+    "question": "Which compensation types do you accept: salary, hourly, contract, commission, equity? Are there conditions?"
+  },
+  "compensation.minimum_benefits": {
+    "required": true,
+    "type": "list",
+    "question": "Are there benefits or conditions you require?"
+  },
+  "location.home_base": {
+    "required": true,
+    "type": "text",
+    "question": "What city and region is the center of your job search?"
+  },
+  "location.local_radius_miles": {
+    "required": true,
+    "type": "number",
+    "question": "How far can you commute, in miles? Give 0 if you only want remote work."
+  },
+  "location.max_commute_minutes": {
+    "required": true,
+    "type": "number",
+    "question": "What is your maximum one-way commute in minutes?"
+  },
+  "location.local_areas": {
+    "required": true,
+    "type": "list",
+    "question": "Which cities and towns fall within your commuting radius?"
+  },
+  "location.accept_remote": {
+    "required": true,
+    "type": "yesno",
+    "question": "Do you accept fully remote jobs?"
+  },
+  "location.remote_regions": {
+    "required": true,
+    "type": "list",
+    "question": "From which country or regions must remote jobs allow you to work?"
+  },
+  "location.accept_hybrid": {
+    "required": true,
+    "type": "yesno",
+    "question": "Do you accept hybrid jobs within your radius?"
+  },
+  "location.accept_onsite": {
+    "required": true,
+    "type": "yesno",
+    "question": "Do you accept onsite jobs within your radius?"
+  },
+  "location.willing_to_relocate": {
+    "required": true,
+    "type": "yesno",
+    "question": "Are you willing to relocate?"
+  },
+  "location.relocation_locations": {
+    "required": true,
+    "type": "list",
+    "question": "If willing to relocate, where, and is relocation assistance required?"
+  },
+  "location.max_travel_percent": {
+    "required": true,
+    "type": "number",
+    "question": "What maximum percentage of work travel do you accept?"
+  },
+  "location.overnight_travel": {
+    "required": true,
+    "type": "yesno",
+    "question": "Do you accept overnight or international travel?"
+  },
+  "location.drivers_license": {
+    "required": true,
+    "type": "text",
+    "question": "Do you have a valid driver's license? Include class and issuing region if yes, not the license number."
+  },
+  "location.reliable_transportation": {
+    "required": true,
+    "type": "text",
+    "question": "Do you have reliable transportation, and can you drive for work or rent a car?"
+  },
+  "location.passport": {
+    "required": true,
+    "type": "yesno",
+    "question": "Do you have a valid passport? Give yes or no only."
+  },
+  "location.travel_documents": {
+    "required": false,
+    "type": "text",
+    "question": "Do you have other travel identification, such as REAL ID, without sharing numbers?"
+  },
+  "availability.start_notice": {
+    "required": true,
+    "type": "text",
+    "question": "How much notice do you need before starting a new job?"
+  },
+  "availability.earliest_start_date": {
+    "required": true,
+    "type": "text",
+    "question": "Do you have a specific earliest start date, or is it based on notice only?"
+  },
+  "availability.employment_types": {
+    "required": true,
+    "type": "list",
+    "question": "Which employment types do you accept: full-time, part-time, contract, temporary, internship, freelance?"
+  },
+  "availability.available_days_hours": {
+    "required": true,
+    "type": "text",
+    "question": "Which days and hours can you work?"
+  },
+  "availability.shifts": {
+    "required": true,
+    "type": "list",
+    "question": "Which shifts can you work: day, evening, night, rotating, or split?"
+  },
+  "availability.weekends": {
+    "required": true,
+    "type": "yesno",
+    "question": "Can you work weekends?"
+  },
+  "availability.holidays": {
+    "required": true,
+    "type": "yesno",
+    "question": "Can you work holidays?"
+  },
+  "availability.overtime": {
+    "required": true,
+    "type": "yesno",
+    "question": "Can you work overtime or extended shifts?"
+  },
+  "availability.on_call": {
+    "required": true,
+    "type": "yesno",
+    "question": "Can you work on-call schedules?"
+  },
+  "availability.planned_time_off": {
+    "required": true,
+    "type": "text",
+    "question": "Do you have planned time off soon after a possible start?"
+  },
+  "availability.interview_availability": {
+    "required": false,
+    "type": "text",
+    "question": "When are you generally available for interviews?"
+  },
+  "availability.work_environment": {
+    "required": true,
+    "type": "list",
+    "question": "Which work environments do you accept: office, home, shop, outdoors, field, heights, other?"
+  },
+  "availability.max_lift": {
+    "required": true,
+    "type": "text",
+    "question": "What is the maximum weight you can safely lift, including units?"
+  },
+  "availability.physical_capabilities": {
+    "required": true,
+    "type": "text",
+    "question": "Can you stand, walk, climb, wear protective equipment, and perform other physical duties? Describe limits."
+  },
+  "availability.essential_functions": {
+    "required": true,
+    "type": "yesno",
+    "question": "Can you perform the essential functions of your target jobs, with or without reasonable accommodation?"
+  },
+  "availability.remote_setup": {
+    "required": true,
+    "type": "text",
+    "question": "Do you have the equipment, internet, and workspace for remote work?"
+  },
+  "availability.own_tools": {
+    "required": false,
+    "type": "text",
+    "question": "Do you have your own tools or equipment you would use at work?"
+  },
+  "history.currently_employed": {
+    "required": true,
+    "type": "text",
+    "question": "Are you currently employed?"
+  },
+  "history.previously_applied_or_worked": {
+    "required": true,
+    "type": "list",
+    "question": "Which employers have you previously worked for or applied to outside this bot? Include any that should not be contacted."
+  },
+  "history.discharged_or_forced_to_resign": {
+    "required": true,
+    "type": "text",
+    "question": "Have you ever been discharged, terminated, or forced to resign? If yes, give the exact answer to use."
+  },
+  "history.disciplinary_history": {
+    "required": true,
+    "type": "text",
+    "question": "Is there any disciplinary history you want disclosed if asked?"
+  },
+  "history.employment_gaps": {
+    "required": true,
+    "type": "text",
+    "question": "Are there employment gaps, and how should they be explained if asked?"
+  },
+  "history.contact_current_employer": {
+    "required": true,
+    "type": "yesno",
+    "question": "May prospective employers contact your current employer?"
+  },
+  "history.contact_previous_employers": {
+    "required": true,
+    "type": "text",
+    "question": "May prospective employers contact previous employers or supervisors?"
+  },
+  "history.non_compete": {
+    "required": true,
+    "type": "text",
+    "question": "Are you bound by a non-compete, non-solicit, confidentiality, or other restriction?"
+  },
+  "history.outside_business": {
+    "required": true,
+    "type": "text",
+    "question": "Do you run an outside business or hold another job that could conflict with new employment?"
+  },
+  "history.relatives_or_referrals": {
+    "required": true,
+    "type": "list",
+    "question": "Do you have relatives or personal connections at employers, or anyone referring you?"
+  },
+  "history.union": {
+    "required": false,
+    "type": "text",
+    "question": "Are you a union member, or do you have union requirements or preferences?"
+  },
+  "history.references": {
+    "required": true,
+    "type": "list_or_text",
+    "question": "What references may be shared, with their permission? Give 'available upon request' or an empty list if none."
+  },
+  "history.leadership": {
+    "required": true,
+    "type": "text",
+    "question": "Do you have supervisory, management, hiring, or coaching experience? Describe only verified experience."
+  },
+  "education.highest_education": {
+    "required": true,
+    "type": "text",
+    "question": "What is your highest completed level of education?"
+  },
+  "education.degrees": {
+    "required": true,
+    "type": "list",
+    "question": "Which degrees, if any, have you completed? Give an empty list if none."
+  },
+  "education.gpa": {
+    "required": false,
+    "type": "text",
+    "question": "Do you want to disclose a GPA, and what is it?"
+  },
+  "education.licenses_certifications": {
+    "required": true,
+    "type": "list",
+    "question": "Which licenses and certifications do you hold, including issuing body and expiration?"
+  },
+  "education.willing_to_obtain_credentials": {
+    "required": true,
+    "type": "list",
+    "question": "Which additional licenses, certifications, or training are you willing to obtain?"
+  },
+  "education.languages": {
+    "required": true,
+    "type": "list",
+    "question": "Which languages do you speak, read, and write, and at what proficiency?"
+  },
+  "education.skill_years": {
+    "required": true,
+    "type": "dict",
+    "question": "For each important skill, how many years of experience can you truthfully state?"
+  },
+  "education.never_claim": {
+    "required": true,
+    "type": "list",
+    "question": "Which skills, licenses, degrees, or other claims must the bot never make about you? Give an empty list only if there are none."
+  },
+  "education.needs_confirmation": {
+    "required": true,
+    "type": "list",
+    "question": "Which facts are uncertain and must not be claimed until you confirm them?"
+  },
+  "education.total_years_experience": {
+    "required": true,
+    "type": "text",
+    "question": "How many total years of professional experience may the bot state?"
+  },
+  "disclosures.conviction_disclosure": {
+    "required": true,
+    "type": "text",
+    "question": "If an application asks about criminal convictions, what truthful answer should it give? You may say ask each time."
+  },
+  "disclosures.conviction_details": {
+    "required": true,
+    "type": "text",
+    "question": "What exact wording, if any, should accompany that answer?"
+  },
+  "disclosures.background_check": {
+    "required": true,
+    "type": "consent",
+    "question": "Do you consent to a pre-employment background check when applying?"
+  },
+  "disclosures.government_background_check": {
+    "required": true,
+    "type": "consent",
+    "question": "Do you consent to a government background check?"
+  },
+  "disclosures.credit_check": {
+    "required": true,
+    "type": "consent",
+    "question": "Do you consent to an employment credit check?"
+  },
+  "disclosures.drug_test": {
+    "required": true,
+    "type": "consent",
+    "question": "Are you willing to take a pre-employment drug test?"
+  },
+  "disclosures.medical_exam": {
+    "required": true,
+    "type": "consent",
+    "question": "Are you willing to take a job-required medical examination?"
+  },
+  "disclosures.driving_record_check": {
+    "required": true,
+    "type": "consent",
+    "question": "Do you consent to a motor vehicle or driving-record check?"
+  },
+  "disclosures.conflict_of_interest": {
+    "required": true,
+    "type": "text",
+    "question": "Are there any other conflicts of interest an employer should know about?"
+  },
+  "privacy.eeo": {
+    "required": true,
+    "type": "text_or_dict",
+    "question": "For voluntary demographic questions (gender, race, ethnicity, sexual orientation, transgender status, disability, veteran status, pronouns), should the bot decline all, or use specific answers? Give 'decline' or an object per question."
+  },
+  "privacy.ai_processing_consent": {
+    "required": true,
+    "type": "consent",
+    "question": "Do you consent to employers using AI to process or evaluate your application?"
+  },
+  "privacy.accommodation_requests": {
+    "required": true,
+    "type": "text",
+    "question": "Do you want to request any application or interview accommodations?"
+  },
+  "privacy.privacy_notice": {
+    "required": true,
+    "type": "consent",
+    "question": "May the bot acknowledge standard employer privacy notices, or should each one pause for you?"
+  },
+  "privacy.talent_pool": {
+    "required": true,
+    "type": "yesno",
+    "question": "Should employers retain your application for future job opportunities?"
+  },
+  "privacy.future_contact": {
+    "required": true,
+    "type": "yesno",
+    "question": "Do you opt in to being contacted about future opportunities?"
+  },
+  "privacy.recruiter_contact_method": {
+    "required": true,
+    "type": "text",
+    "question": "How should recruiters contact you: email, phone, or another method?"
+  },
+  "privacy.sms": {
+    "required": true,
+    "type": "yesno",
+    "question": "Do you consent to employer text messages (SMS)?"
+  },
+  "privacy.marketing": {
+    "required": true,
+    "type": "yesno",
+    "question": "Do you consent to employer marketing messages?"
+  },
+  "privacy.signature_and_attestation": {
+    "required": true,
+    "type": "text",
+    "question": "How should typed signatures, certifications of truthfulness, and attestations be handled?"
+  },
+  "privacy.arbitration_and_agreements": {
+    "required": true,
+    "type": "text",
+    "question": "Should the bot stop before arbitration agreements or other binding employer terms?"
+  },
+  "privacy.tax_credit_questionnaire": {
+    "required": true,
+    "type": "text",
+    "question": "How should voluntary or tax-credit questionnaires be handled?"
+  },
+  "privacy.assessments": {
+    "required": true,
+    "type": "text",
+    "question": "May the bot proceed when a job requires an assessment, exam, paid test, or identity verification?"
+  },
+  "privacy.sensitive_identifiers": {
+    "required": true,
+    "type": "text",
+    "question": "Confirm that the bot must stop and hand over any request for a Social Security number, national ID, bank details, or birthdate."
+  },
+  "preferences.target_roles": {
+    "required": true,
+    "type": "list",
+    "question": "What job titles or career fields are you targeting?"
+  },
+  "preferences.target_companies": {
+    "required": true,
+    "type": "list",
+    "question": "Which specific companies should the career-board search monitor? Give an empty list if none."
+  },
+  "preferences.excluded_companies": {
+    "required": true,
+    "type": "list",
+    "question": "Which companies or industries must the bot never apply to?"
+  },
+  "preferences.excluded_job_terms": {
+    "required": true,
+    "type": "list",
+    "question": "Which job types or title terms should always be excluded?"
+  },
+  "preferences.how_heard": {
+    "required": true,
+    "type": "text",
+    "question": "When asked how you heard about a job, should the bot name the actual source platform?"
+  },
+  "preferences.date_rule": {
+    "required": true,
+    "type": "text",
+    "question": "If a form needs exact dates and only a month or year is known, how should dates be filled?"
+  },
+  "preferences.resume_preferences": {
+    "required": true,
+    "type": "text",
+    "question": "What resume length, contact details to show, tone, and formatting do you prefer?"
+  },
+  "preferences.cover_letter_preferences": {
+    "required": true,
+    "type": "text",
+    "question": "What tone and content do you prefer in cover letters?"
+  },
+  "preferences.application_mode": {
+    "required": true,
+    "type": "mode",
+    "question": "Should every application wait for your approval, or may qualifying jobs be submitted automatically?"
+  },
+  "preferences.daily_application_limit": {
+    "required": true,
+    "type": "number",
+    "question": "What is the maximum number of applications per day?"
+  },
+  "preferences.review_before_submit": {
+    "required": true,
+    "type": "yesno",
+    "question": "Should the bot show you each completed application before final submission?"
+  },
+  "preferences.account_creation": {
+    "required": true,
+    "type": "text",
+    "question": "May the bot create employer-site accounts using your vault-generated passwords, or must you create them?"
+  },
+  "preferences.application_email_same_as_alerts": {
+    "required": true,
+    "type": "yesno",
+    "question": "Will job-alert emails arrive in the same email account used for applications?"
+  },
+  "preferences.alert_email": {
+    "required": true,
+    "type": "text",
+    "question": "Which email account will receive job alerts and connect to this bot?"
+  },
+  "preferences.platforms": {
+    "required": true,
+    "type": "list",
+    "question": "Which job platforms should be enabled?"
+  },
+  "preferences.notifications": {
+    "required": true,
+    "type": "text",
+    "question": "When and how should the bot notify you about runs, blockers, and review leads?"
+  },
+  "preferences.schedule": {
+    "required": true,
+    "type": "text",
+    "question": "What time should the weekday scan run, and should new alert emails trigger processing?"
+  },
+  "preferences.data_retention": {
+    "required": true,
+    "type": "text",
+    "question": "How long should the bot keep your profile and application files?"
+  }
+}
