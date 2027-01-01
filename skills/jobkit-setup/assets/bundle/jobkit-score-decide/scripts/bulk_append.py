@@ -37,6 +37,10 @@ def main():
                 raise SystemExit("A decision has no platform; pass --platform.")
             new.append((platform,d))
             ix.add_card(d)
+        for _,d in new:
+            url=canonical(d.get("url"))
+            if not log.valid_url(url):
+                raise SystemExit(f'Invalid URL "{url}": must be an http:// or https:// URL with a host')
         for platform,d in new:
             if not a.dry_run:
                 log.write_row(root,[platform,d.get("category"),d.get("title"),d.get("company"),

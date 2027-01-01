@@ -49,6 +49,16 @@ def matches(rows, company="", title="", url="", fuzzy=False):
             out.append(r)
     return out
 
+def valid_url(url):
+    u = str(url or "").strip()
+    if not u or any(c.isspace() for c in u):
+        return False
+    try:
+        p = urlsplit(u)
+    except ValueError:
+        return False
+    return p.scheme in ("http", "https") and bool(p.hostname)
+
 def write_row(root, values):
     """Caller must hold locked(root)."""
     p = Path(root) / "application_log.csv"
@@ -66,6 +76,9 @@ def append(root, values, confirmation=None):
     score = v[6].strip()
     if score and (not re.fullmatch(r"\d+(?:\.\d+)?|\.\d+", score) or not 0 <= float(score) <= 10):
         raise SystemExit(f"Invalid score \"{v[6]}\": must be empty or a number from 0 to 10")
+    v[5] = canonical(v[5])
+    if not valid_url(v[5]):
+        raise SystemExit(f"Invalid URL \"{v[5]}\": must be an http:// or https:// URL with a host")
     with locked(root):
         if status == "applied":
             if not confirmation or not confirmation.strip():
@@ -74,7 +87,6 @@ def append(root, values, confirmation=None):
             if any(r["status"] == "applied" for r in prior):
                 raise SystemExit("Refusing duplicate applied entry.")
             v[8] = (v[8] + "; confirmation: " + clean(confirmation)).strip("; ")
-        v[5] = canonical(v[5])
         write_row(root, v)
 
 def show(rows):
