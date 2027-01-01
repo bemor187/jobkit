@@ -8,7 +8,7 @@ Contains no personal data. Each user fills in their own profile during setup.
 ```bash
 curl -fsSL https://raw.githubusercontent.com/bemor187/jobkit/main/install.sh | bash -s -- /workspace/job-search
 ```
-Rerunning it updates the tools and never overwrites your data.
+Rerunning it updates the tools and never overwrites your data. `bash install.sh --version` prints the version, and the installer writes it to `<root>/tools/VERSION`.
 
 ## Test
 ```bash

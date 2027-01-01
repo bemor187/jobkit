@@ -87,7 +87,14 @@ def populate(root):
 
 try:
  init=P/"jobkit-setup/scripts/init_workspace.sh"
+ version=(P.parent/"VERSION").read_text().strip()
  run(init,root)
+ check((root/"tools/VERSION").read_text().strip()==version,"init installs the version file")
+ check(run(P.parent/"install.sh","--version").stdout.strip()=="jobkit "+version,"install.sh --version prints the version")
+ inst=temp/"install-workspace"
+ r=run(P.parent/"install.sh",inst)
+ check((inst/"tools/VERSION").read_text().strip()==version,"install.sh installs the version file")
+ check(r.stdout.strip().splitlines()[-1]=="jobkit "+version+" installed in "+str(inst)+" (source: "+str(P.parent)+")","install.sh prints the version in its final line")
  check(run("validate_setup.py",ok=False).returncode==1,"blank setup must fail validation")
  check(run("linkedin_scan.py","--out",root/"runs/a","--fixture",root/"none",ok=False).returncode==4,"scan must be gated")
  populate(root)

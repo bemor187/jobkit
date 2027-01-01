@@ -59,6 +59,9 @@ for name in names:
 
 cards=found["jobkit-setup"]/"scripts"/"setup_cards.json"
 copies.append((cards,Path("tools/setup_cards.json")))
+version=here.parent.parent.parent/"VERSION"
+if version.is_file():
+ copies.append((version,Path("tools/VERSION")))
 
 data=[
  (ref/"profile_template.md",Path("master_resume.md")),
