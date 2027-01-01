@@ -258,6 +258,23 @@ try:
   run("log.py",*score_args(good,suffix))
  check(log_lines()==before+4,"valid scores including empty and decimals append")
 
+ def url_args(url):
+  return ["append","indeed","general","Title","URL Test Co","Springfield",url,"5","found","url test"]
+ before=log_lines()
+ for bad in ("not a url","","javascript:alert(1)"):
+  r=run("log.py",*url_args(bad),ok=False)
+  check(r.returncode!=0 and "Invalid URL" in (r.stdout+r.stderr),"invalid URL refused: "+repr(bad))
+ check(log_lines()==before,"invalid URLs append nothing")
+ for good in ("http://example.com/job/1","https://example.com/job/2"):
+  run("log.py",*url_args(good))
+ check(log_lines()==before+2,"valid http and https URLs append")
+ bad_decisions=save("runs/bad_url_decisions.json",[
+  {"status":"skipped","category":"general","title":"Bad URL Job","company":"URL Bulk Co","location":"Springfield","url":"not a url","score":"1","reason":"bad url","platform":"indeed"}])
+ before=log_lines()
+ r=run("bulk_append.py","--decisions",bad_decisions,ok=False)
+ check(r.returncode!=0 and "Invalid URL" in (r.stdout+r.stderr),"bulk_append refuses invalid URL")
+ check(log_lines()==before,"bulk_append invalid URL appends nothing")
+
  notes=save("runs/notes.json",{"sign_in_blocks":[],"resume_gaps":[],"source_notes":[]})
  r=run("run_summary.py","--decisions",root/"runs/decisions.json","--notes",notes,"--out",root/"runs/summary.md")
  check("Applied: 1" in r.stdout and "Resume gaps:" in r.stdout,"run summary")
