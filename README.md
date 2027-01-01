@@ -12,6 +12,12 @@ Rerunning it updates the tools and never overwrites your data.
 
 ## Test
 ```bash
+python3 scripts/check.py
+```
+
+`scripts/check.py` byte-compiles every `.py` under `skills/`, syntax-checks `install.sh` and every `.sh` under `skills/` with `bash -n` (when bash is installed), parses every `.json` under `skills/`, and runs `skills/jobkit-setup/scripts/test_package.py`. To run only the package test:
+
+```bash
 python3 skills/jobkit-setup/scripts/test_package.py
 ```
 
