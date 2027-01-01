@@ -245,6 +245,19 @@ try:
  check(run("log.py","check","|Inventory Coordinator",ok=False).returncode==1,"blank company does not match")
  check(run("build_package.py",*args,ok=False).returncode!=0,"cannot package already applied job")
 
+ def log_lines():
+  p=root/"application_log.csv"
+  return len(p.read_text().splitlines()) if p.exists() else 0
+ def score_args(score,suffix):
+  return ["append","indeed","general","Title","Score Test Co","Springfield","https://example.com/score/"+suffix,score,"found","score test"]
+ before=log_lines()
+ for bad,suffix in (("abc","abc"),("11","11"),("-1","minus")):
+  check(run("log.py",*score_args(bad,suffix),ok=False).returncode!=0,"invalid score refused: "+bad)
+ check(log_lines()==before,"invalid scores append nothing")
+ for good,suffix in (("","empty"),("7.5","decimal"),("0","zero"),("10","ten")):
+  run("log.py",*score_args(good,suffix))
+ check(log_lines()==before+4,"valid scores including empty and decimals append")
+
  notes=save("runs/notes.json",{"sign_in_blocks":[],"resume_gaps":[],"source_notes":[]})
  r=run("run_summary.py","--decisions",root/"runs/decisions.json","--notes",notes,"--out",root/"runs/summary.md")
  check("Applied: 1" in r.stdout and "Resume gaps:" in r.stdout,"run summary")

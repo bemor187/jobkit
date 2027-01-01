@@ -6,6 +6,7 @@
   log.py append platform category title company location url score status reason
   status "applied" requires --confirmation TEXT showing the submission confirmation.
 """
+import re
 import sys
 from pathlib import Path
 _here = Path(__file__).resolve().parent
@@ -62,6 +63,9 @@ def append(root, values, confirmation=None):
     status = v[7]
     if status not in STATUSES:
         raise SystemExit("Unknown status: " + status)
+    score = v[6].strip()
+    if score and (not re.fullmatch(r"\d+(?:\.\d+)?|\.\d+", score) or not 0 <= float(score) <= 10):
+        raise SystemExit(f"Invalid score \"{v[6]}\": must be empty or a number from 0 to 10")
     with locked(root):
         if status == "applied":
             if not confirmation or not confirmation.strip():
